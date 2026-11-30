@@ -74,21 +74,16 @@
     /* Navigation */
     .nav-bar {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
     @media (max-width: 680px) {
       .nav-bar {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 6px;
       }
-      #tabBtn-wagon { grid-column: span 3; }
-      #tabBtn-quiz { grid-column: span 3; }
-      #tabBtn-piano { grid-column: span 3; }
-      #tabBtn-songs { grid-column: span 3; }
-      #tabBtn-detective { grid-column: span 6; }
       .nav-tab {
-        padding: 6px 3px !important;
+        padding: 7px 4px !important;
         font-size: 11.5px !important;
         border-radius: 14px !important;
       }
@@ -320,6 +315,34 @@
       z-index: 99999;
     }
 
+    /* Noten-Waage */
+    .scale-beam {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center center;
+    }
+    .orff-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .orff-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .orff-card:active {
+      transform: scale(0.95);
+    }
+    .orff-holz { border-color: #5eead4; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+    .orff-metall { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+    .orff-fell { border-color: #fda4af; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -364,8 +387,17 @@
         <button id="tabBtn-wagon" onclick="switchMusicTab('wagon')" class="nav-tab active" title="Noten-Waggons & Metronom">
           <span style="font-size: 16px;">🚂</span> <span>Noten-Waggons</span>
         </button>
+        <button id="tabBtn-notehouse" onclick="switchMusicTab('notehouse')" class="nav-tab" title="Notenhaus, Notenbau & Experten-Quiz">
+          <span style="font-size: 16px;">🏠</span> <span>Notenhaus & Bau</span>
+        </button>
+        <button id="tabBtn-scale" onclick="switchMusicTab('scale')" class="nav-tab" title="Waagen mit Notenwerten">
+          <span style="font-size: 16px;">⚖️</span> <span>Noten-Waage</span>
+        </button>
         <button id="tabBtn-quiz" onclick="switchMusicTab('quiz')" class="nav-tab" title="Zählzeiten einkreisen (Arbeitsblatt)">
           <span style="font-size: 16px;">📝</span> <span>Zählzeiten-Quiz</span>
+        </button>
+        <button id="tabBtn-orff" onclick="switchMusicTab('orff')" class="nav-tab" title="Orff-Instrumente (Holz, Metall, Fell)">
+          <span style="font-size: 16px;">🥁</span> <span>Orff-Instrumente</span>
         </button>
         <button id="tabBtn-piano" onclick="switchMusicTab('piano')" class="nav-tab" title="Klaviatur & Violinschlüssel">
           <span style="font-size: 16px;">🎹</span> <span>Klaviatur & Noten</span>
@@ -681,6 +713,294 @@
 
     </main>
 
+
+    <!-- ========================================================= -->
+    <!-- MODUL 6: NOTENHAUS, NOTENBAU & RHYTHMUSEXPERTE (S. 3–9, 11) -->
+    <!-- ========================================================= -->
+    <main id="tab-notehouse" class="card hidden" style="display: flex; flex-direction: column; gap: 14px;">
+      
+      <!-- Header & Sub-Tabs -->
+      <div style="background: #fdf2f8; border: 2px solid #fbcfe8; border-radius: 20px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 28px;">🎩</span>
+          <div>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #831843;">Meisterdirigent Max Musikus: Den Notenwerten auf der Spur</h2>
+            <span style="font-size: 12px; color: #9d174d; font-weight: 700;">Noten-Aufbau, Das Notenhaus, Noten-Werkstatt & Experten-Check</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+          <button onclick="switchNoteHouseSub('house')" id="nhSubBtn-house" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">🏠 Das Notenhaus</button>
+          <button onclick="switchNoteHouseSub('anatomy')" id="nhSubBtn-anatomy" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🔍 Aufbau (Kopf/Hals/Fähnchen)</button>
+          <button onclick="switchNoteHouseSub('builder')" id="nhSubBtn-builder" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">✏️ Noten-Werkstatt</button>
+          <button onclick="switchNoteHouseSub('expert')" id="nhSubBtn-expert" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🎓 Rhythmusexperte</button>
+        </div>
+      </div>
+
+      <!-- SUB-1: DAS NOTENHAUS (Seite 9) -->
+      <div id="nhSub-house" style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 16px;">
+        <div style="font-size: 13px; font-weight: 800; color: #475569; text-align: center;">
+          🏠 <strong>Das Notenhaus (Seite 9):</strong> Tippe auf eine Note im Haus, um zu hören und zu sehen, wie viele Schläge sie dauert!
+        </div>
+        <div id="noteHouseDiagram" style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%;">
+          <!-- Wird per JS gerendert -->
+        </div>
+        <div id="noteHouseInfo" style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px 14px; text-align: center; font-size: 13.5px; font-weight: 800; color: #78350f;">
+          💡 1 Ganze Note (4 Schläge) = 2 Halbe (je 2) = 4 Viertel (je 1) = 8 Achtel (je ½ Schlag)!
+        </div>
+      </div>
+
+      <!-- SUB-2: AUFBAU EINER NOTE (Seite 3) -->
+      <div id="nhSub-anatomy" class="hidden" style="display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 16px;">
+        <div style="font-size: 14px; font-weight: 800; color: #1e293b; text-align: center;">
+          🔍 <strong>So sehen Noten aus (Seite 3):</strong> Ordne die drei Teile der Note richtig zu!
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
+          <!-- SVG Note mit Nummern 1, 2, 3 -->
+          <svg width="170" height="200" viewBox="0 0 170 200" style="background: #f8fafc; border-radius: 16px; border: 1.5px solid #cbd5e1;">
+            <!-- Notenkopf (3) -->
+            <ellipse cx="68" cy="148" rx="22" ry="15" fill="#0f172a" transform="rotate(-18 68 148)"/>
+            <!-- Notenhals (2) -->
+            <line x1="87" y1="143" x2="87" y2="35" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- Fähnchen (1) -->
+            <path d="M 87 35 Q 130 55 118 105 Q 112 72 87 58 Z" fill="#0f172a"/>
+            <!-- Kreis 1 (Fähnchen) -->
+            <circle cx="136" cy="64" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <text x="136" y="70" font-size="15" font-weight="900" fill="#92400e" text-anchor="middle">1</text>
+            <!-- Kreis 2 (Notenhals) -->
+            <circle cx="56" cy="90" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="56" y="96" font-size="15" font-weight="900" fill="#1e40af" text-anchor="middle">2</text>
+            <!-- Kreis 3 (Notenkopf) -->
+            <circle cx="68" cy="182" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="68" y="188" font-size="15" font-weight="900" fill="#166534" text-anchor="middle">3</text>
+          </svg>
+
+          <!-- Auswahlfelder -->
+          <div style="display: flex; flex-direction: column; gap: 10px; min-width: 240px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; color: #92400e;">1</span>
+              <select id="anaSel1" style="flex: 1; padding: 8px 10px; border: 2px solid #cbd5e1; border-radius: 10px; font-weight: 800; font-size: 14px;">
+                <option value="">-- Teil 1 wählen --</option>
+                <option value="kopf">Notenkopf</option>
+                <option value="hals">Notenhals</option>
+                <option value="faehnchen">Fähnchen</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #dbeafe; border: 2px solid #2563eb; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; color: #1e40af;">2</span>
+              <select id="anaSel2" style="flex: 1; padding: 8px 10px; border: 2px solid #cbd5e1; border-radius: 10px; font-weight: 800; font-size: 14px;">
+                <option value="">-- Teil 2 wählen --</option>
+                <option value="kopf">Notenkopf</option>
+                <option value="hals">Notenhals</option>
+                <option value="faehnchen">Fähnchen</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; border: 2px solid #16a34a; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; color: #166534;">3</span>
+              <select id="anaSel3" style="flex: 1; padding: 8px 10px; border: 2px solid #cbd5e1; border-radius: 10px; font-weight: 800; font-size: 14px;">
+                <option value="">-- Teil 3 wählen --</option>
+                <option value="kopf">Notenkopf</option>
+                <option value="hals">Notenhals</option>
+                <option value="faehnchen">Fähnchen</option>
+              </select>
+            </div>
+            <button onclick="checkAnatomy()" class="btn btn-primary" style="margin-top: 4px;">✨ Prüfen</button>
+            <div id="anaFeedback" style="font-size: 13px; font-weight: 800; min-height: 20px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-3: NOTEN-WERKSTATT (Seite 8: Verändere die Notenköpfe!) -->
+      <div id="nhSub-builder" class="hidden" style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div style="font-size: 15px; font-weight: 900; color: #831843;">✏️ Noten-Werkstatt (Seite 8)</div>
+            <div style="font-size: 12px; color: #64748b; font-weight: 700;">Verändere jede Note durch Tippen auf die Buttons darunter, bis es zur Anweisung passt!</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button onclick="checkNoteBuilder()" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;">✨ Prüfen</button>
+            <button onclick="nextNoteBuilderTask()" class="btn btn-secondary" style="padding: 7px 12px; font-size: 12.5px;">🎲 Nächste Aufgabe</button>
+          </div>
+        </div>
+
+        <div id="nbPromptBox" style="background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; padding: 10px 14px; font-size: 16px; font-weight: 900; color: #1e40af; text-align: center;">
+          Schreibe vier Achtelnoten!
+        </div>
+
+        <div id="nbNotesRow" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 12px; background: #f8fafc; border-radius: 16px; border: 1.5px solid #cbd5e1;">
+          <!-- Dynamische Noten-Slots -->
+        </div>
+
+        <div id="nbFeedback" style="text-align: center; font-size: 13.5px; font-weight: 800; min-height: 20px;"></div>
+      </div>
+
+      <!-- SUB-4: RHYTHMUSEXPERTE (Seite 11: Wahr oder Falsch?) -->
+      <div id="nhSub-expert" class="hidden" style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div style="font-size: 15px; font-weight: 900; color: #831843;">🎓 Bist du ein Rhythmusexperte? (Seite 11)</div>
+            <div style="font-size: 12px; color: #64748b; font-weight: 700;">Kreuze an, ob die Aussage stimmt (Richtig ✅) oder nicht stimmt (Falsch ❌)!</div>
+          </div>
+          <button onclick="checkExpertQuiz()" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;">✨ Alles prüfen</button>
+        </div>
+        <div id="expertListContainer" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Wird per JS gerendert -->
+        </div>
+      </div>
+
+    </main>
+
+
+    <!-- ========================================================= -->
+    <!-- MODUL 7: NOTEN-WAAGE (GLEICHGEWICHT, Seite 10) -->
+    <!-- ========================================================= -->
+    <main id="tab-scale" class="card hidden" style="display: flex; flex-direction: column; gap: 14px;">
+      
+      <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 20px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 28px;">⚖️</span>
+          <div>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #166534;">Waagen mit Notenwerten (Seite 10)</h2>
+            <span style="font-size: 12px; color: #15803d; font-weight: 700;">Vergleiche die Schläge auf beiden Seiten der Waage!</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <button onclick="setScaleMode('quiz')" id="scModeBtn-quiz" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">🎯 Waagen-Quiz</button>
+          <button onclick="setScaleMode('free')" id="scModeBtn-free" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🛠️ Selbst beladen</button>
+        </div>
+      </div>
+
+      <!-- Visuelle Waage -->
+      <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        
+        <div style="width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; padding-top: 12px;">
+          <!-- Kippbarer Waagebalken -->
+          <div id="scaleBeam" class="scale-beam" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 10px;">
+              <!-- Linke Schale -->
+              <div id="scaleLeftPan" style="flex: 1; min-height: 66px; background: #f8fafc; border: 2px solid #94a3b8; border-radius: 14px; padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;">
+              </div>
+              <!-- Rechte Schale -->
+              <div id="scaleRightPan" style="flex: 1; min-height: 66px; background: #f8fafc; border: 2px solid #94a3b8; border-radius: 14px; padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;">
+              </div>
+            </div>
+            <!-- Balken -->
+            <div style="width: 92%; height: 10px; background: #334155; border-radius: 6px; margin-top: 4px;"></div>
+          </div>
+          <!-- Dreieck (Drehpunkt - grün wenn im Gleichgewicht, rot wenn nicht) -->
+          <svg width="64" height="44" viewBox="0 0 64 44" style="margin-top: -2px;">
+            <polygon id="scaleTriangle" points="32,2 60,42 4,42" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <!-- Quiz-Steuerung -->
+        <div id="scaleQuizControls" style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%;">
+          <div style="font-size: 15px; font-weight: 900; color: #1e293b;">
+            Ist diese Waage im Gleichgewicht (beide Seiten gleich viele Schläge)?
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="answerScaleQuiz(true)" class="btn btn-success" style="padding: 10px 20px; font-size: 14px;">🟢 Ja, im Gleichgewicht!</button>
+            <button onclick="answerScaleQuiz(false)" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px; background: #ef4444;">🔴 Nein, ungleich!</button>
+            <button onclick="nextScaleQuiz()" class="btn btn-secondary" style="padding: 10px 14px; font-size: 13px;">🎲 Nächste Waage</button>
+          </div>
+          <div id="scaleQuizFeedback" style="font-size: 14px; font-weight: 800; text-align: center; min-height: 22px;"></div>
+        </div>
+
+        <!-- Freies Beladen Steuerung -->
+        <div id="scaleFreeControls" class="hidden" style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%;">
+          <div id="scaleFreeStatus" style="font-size: 15px; font-weight: 900; color: #15803d; background: #dcfce7; padding: 6px 16px; border-radius: 12px;">
+            ⚖️ Beide Seiten sind leer (0 = 0)
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%;">
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: center;">
+              <span style="font-size: 12px; font-weight: 800; color: #475569;">⬅️ Linke Schale (<span id="scLeftSum">0</span> Schläge)</span>
+              <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+                <button onclick="addScaleNote('left', 'whole')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Ganze (4)</button>
+                <button onclick="addScaleNote('left', 'half')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Halbe (2)</button>
+                <button onclick="addScaleNote('left', 'quarter')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Viertel (1)</button>
+                <button onclick="addScaleNote('left', 'eighth')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Achtel (½)</button>
+              </div>
+            </div>
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: center;">
+              <span style="font-size: 12px; font-weight: 800; color: #475569;">➡️ Rechte Schale (<span id="scRightSum">0</span> Schläge)</span>
+              <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
+                <button onclick="addScaleNote('right', 'whole')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Ganze (4)</button>
+                <button onclick="addScaleNote('right', 'half')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Halbe (2)</button>
+                <button onclick="addScaleNote('right', 'quarter')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Viertel (1)</button>
+                <button onclick="addScaleNote('right', 'eighth')" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">+ Achtel (½)</button>
+              </div>
+            </div>
+          </div>
+          <button onclick="clearFreeScale()" class="btn btn-secondary" style="font-size: 12px;">🗑️ Waage leeren</button>
+        </div>
+
+      </div>
+    </main>
+
+
+    <!-- ========================================================= -->
+    <!-- MODUL 8: ORFF-INSTRUMENTE (HOLZ, METALL, FELL, S. 12–13) -->
+    <!-- ========================================================= -->
+    <main id="tab-orff" class="card hidden" style="display: flex; flex-direction: column; gap: 14px;">
+      
+      <div style="background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 20px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 28px;">🥁</span>
+          <div>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #1e40af;">Orff-Instrumente (Holz-, Metall- & Fellklinger)</h2>
+            <span style="font-size: 12px; color: #1d4ed8; font-weight: 700;">Tippe auf die Instrumente zum Anhören oder sortiere sie wie auf deinem Arbeitsblatt!</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+          <button onclick="switchOrffMode('studio')" id="orffBtn-studio" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; background: #2563eb;">🔊 Klang-Studio</button>
+          <button onclick="switchOrffMode('sort')" id="orffBtn-sort" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🎨 Sortier-Spiel</button>
+          <button onclick="switchOrffMode('ear')" id="orffBtn-ear" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">👂 Hör-Detektiv</button>
+        </div>
+      </div>
+
+      <!-- ORFF-1: KLANG-STUDIO -->
+      <div id="orffSec-studio" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; font-size: 12px; font-weight: 800;">
+          <span style="background: #ccfbf1; color: #0f766e; border: 1.5px solid #5eead4; padding: 4px 12px; border-radius: 999px;">🪵 Holzklinger</span>
+          <span style="background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; padding: 4px 12px; border-radius: 999px;">🔔 Metallklinger</span>
+          <span style="background: #ffe4e6; color: #be123c; border: 1.5px solid #fda4af; padding: 4px 12px; border-radius: 999px;">🥁 Fellklinger</span>
+        </div>
+        <div id="orffStudioGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+          <!-- 13 Instrumente per JS -->
+        </div>
+      </div>
+
+      <!-- ORFF-2: SORTIER-SPIEL (Seite 12) -->
+      <div id="orffSec-sort" class="hidden" style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <span style="font-size: 13.5px; font-weight: 800; color: #334155;">Aus welchem Material besteht das Instrument? Ordne es richtig zu!</span>
+          <span id="orffSortScore" class="font-num" style="background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 10px; font-weight: 900;">Richtig: 0</span>
+        </div>
+        <div id="orffSortCard" style="background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+          <!-- Aktuelles Instrument -->
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <button onclick="answerOrffSort('holz')" class="btn" style="background: #ccfbf1; color: #0f766e; border: 2px solid #14b8a6; padding: 12px 6px; font-size: 14px;">🪵 Holzklinger</button>
+          <button onclick="answerOrffSort('metall')" class="btn" style="background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; padding: 12px 6px; font-size: 14px;">🔔 Metallklinger</button>
+          <button onclick="answerOrffSort('fell')" class="btn" style="background: #ffe4e6; color: #be123c; border: 2px solid #f43f5e; padding: 12px 6px; font-size: 14px;">🥁 Fellklinger</button>
+        </div>
+        <div id="orffSortFeedback" style="text-align: center; font-size: 13.5px; font-weight: 800; min-height: 20px;"></div>
+      </div>
+
+      <!-- ORFF-3: HÖR-DETEKTIV -->
+      <div id="orffSec-ear" class="hidden" style="display: flex; flex-direction: column; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 20px; padding: 18px;">
+        <div style="font-size: 15px; font-weight: 900; color: #1e40af;">👂 Welches Orff-Instrument hörst du?</div>
+        <div style="display: flex; gap: 10px;">
+          <button onclick="playOrffEarTarget()" class="btn btn-primary" style="background: #2563eb; padding: 10px 20px; font-size: 14px;">🔊 Klang abspielen</button>
+          <button onclick="newOrffEarTask()" class="btn btn-secondary" style="padding: 10px 14px; font-size: 13px;">🎲 Neues Rätsel</button>
+        </div>
+        <div id="orffEarChoices" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 100%; max-width: 540px;">
+          <!-- 4 Auswahlkarten -->
+        </div>
+        <div id="orffEarFeedback" style="font-size: 14px; font-weight: 800; min-height: 22px;"></div>
+      </div>
+
+    </main>
+
   </div>
 
 
@@ -693,7 +1013,7 @@
     // =========================================================
     if ('serviceWorker' in navigator) {
       const swCode = `
-        const CACHE_NAME = 'musikwerkstatt-offline-v1';
+        const CACHE_NAME = 'musikwerkstatt-offline-v2';
         const ASSETS = [
           './',
           './index.html',
@@ -897,7 +1217,7 @@
     // NAVIGATION TABS
     // =========================================================
     function switchMusicTab(id) {
-      ['wagon', 'quiz', 'piano', 'songs', 'detective'].forEach(t => {
+      ['wagon', 'notehouse', 'scale', 'quiz', 'orff', 'piano', 'songs', 'detective'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
         if (sec) sec.classList.add('hidden');
@@ -912,6 +1232,9 @@
       stopSongPlay();
       playTone(523.25, 0.08);
 
+      if (id === 'notehouse') { renderNoteHouse(); renderNoteBuilder(); renderExpertQuiz(); }
+      if (id === 'scale') renderScale();
+      if (id === 'orff') renderOrffStudio();
       if (id === 'piano') renderSheetMusic();
       if (id === 'songs') renderSongSheet();
       if (id === 'quiz' && quizItems.length === 0) newQuizBeats();
@@ -1867,6 +2190,630 @@
     }
 
     // =========================================================
+    // HELFER: NOTENSYMBOL SVG
+    // =========================================================
+    function makeNoteIconSVG(type, size = 36) {
+      if (type === 'whole') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+          <ellipse cx="18" cy="20" rx="10" ry="6.5" fill="none" stroke="#0f172a" stroke-width="3"/>
+        </svg>`;
+      }
+      if (type === 'half') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+          <ellipse cx="14" cy="26" rx="7.5" ry="5" fill="none" stroke="#0f172a" stroke-width="2.5" transform="rotate(-15 14 26)"/>
+          <line x1="21" y1="25" x2="21" y2="5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === 'quarter') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+          <ellipse cx="14" cy="26" rx="7.5" ry="5" fill="#0f172a" transform="rotate(-15 14 26)"/>
+          <line x1="21" y1="25" x2="21" y2="5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      // eighth
+      return `<svg width="${size}" height="${size}" viewBox="0 0 36 36">
+        <ellipse cx="12" cy="26" rx="7" ry="4.8" fill="#0f172a" transform="rotate(-15 12 26)"/>
+        <line x1="18.5" y1="25" x2="18.5" y2="5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 18.5 5 Q 29 10 26 20 Q 24 13 18.5 10 Z" fill="#0f172a"/>
+      </svg>`;
+    }
+
+    const NOTE_BEATS_MAP = { whole: 4, half: 2, quarter: 1, eighth: 0.5 };
+
+    // =========================================================
+    // MODUL 6: NOTENHAUS, ANATOMIE, NOTEN-WERKSTATT & EXPERTE
+    // =========================================================
+    function switchNoteHouseSub(sub) {
+      ['house', 'anatomy', 'builder', 'expert'].forEach(s => {
+        const el = document.getElementById(`nhSub-${s}`);
+        const btn = document.getElementById(`nhSubBtn-${s}`);
+        if (el) el.classList.add('hidden');
+        if (btn) btn.className = 'btn btn-secondary';
+      });
+      const activeEl = document.getElementById(`nhSub-${sub}`);
+      const activeBtn = document.getElementById(`nhSubBtn-${sub}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+      if (activeBtn) activeBtn.className = 'btn btn-primary';
+      playTone(520, 0.08);
+    }
+
+    function renderNoteHouse() {
+      const cont = document.getElementById('noteHouseDiagram');
+      if (!cont) return;
+
+      const rows = [
+        { type: 'whole', count: 1, label: '1 Ganze Note', beats: 4, desc: '4 Schläge (Taoao) • Kein Hals, leerer Kopf', bg: '#fee2e2', border: '#f87171' },
+        { type: 'half', count: 2, label: '2 Halbe Noten', beats: 2, desc: 'je 2 Schläge (Tao) • Mit Hals, leerer Kopf', bg: '#dbeafe', border: '#60a5fa' },
+        { type: 'quarter', count: 4, label: '4 Viertelnoten', beats: 1, desc: 'je 1 Schlag (Ta) • Mit Hals, gefüllter Kopf', bg: '#dcfce7', border: '#4ade80' },
+        { type: 'eighth', count: 8, label: '8 Achtelnoten', beats: 0.5, desc: 'je ½ Schlag (Ti) • Mit Hals, gefüllter Kopf & Fähnchen', bg: '#fef3c7', border: '#fbbf24' }
+      ];
+
+      cont.innerHTML = rows.map(r => {
+        let btns = '';
+        for (let i = 0; i < r.count; i++) {
+          btns += `
+            <button onclick="playHouseNote('${r.type}', '${r.desc}')" style="flex: 1; min-width: ${r.count === 8 ? '32px' : '54px'}; background: ${r.bg}; border: 2px solid ${r.border}; border-radius: 12px; padding: 6px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              ${makeNoteIconSVG(r.type, r.count === 8 ? 28 : 36)}
+              <span class="font-num" style="font-size: 10.5px; font-weight: 900; color: #1e293b;">${r.beats === 0.5 ? '½' : r.beats}</span>
+            </button>
+          `;
+        }
+        return `
+          <div style="width: 100%; max-width: 660px; display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: #475569; padding: 0 4px;">
+              <span>${r.label}</span>
+              <span>Zusammen = 4 Schläge</span>
+            </div>
+            <div style="display: flex; gap: 6px; width: 100%;">
+              ${btns}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playHouseNote(type, desc) {
+      const dur = type === 'whole' ? 1.2 : type === 'half' ? 0.65 : type === 'quarter' ? 0.35 : 0.18;
+      const freq = type === 'whole' ? 261.63 : type === 'half' ? 329.63 : type === 'quarter' ? 392.00 : 523.25;
+      playTone(freq, dur);
+      const info = document.getElementById('noteHouseInfo');
+      if (info) info.textContent = `🎵 ${desc}`;
+    }
+
+    function checkAnatomy() {
+      const s1 = document.getElementById('anaSel1').value;
+      const s2 = document.getElementById('anaSel2').value;
+      const s3 = document.getElementById('anaSel3').value;
+      const fb = document.getElementById('anaFeedback');
+      if (!s1 || !s2 || !s3) {
+        fb.style.color = '#d97706';
+        fb.textContent = '⚠️ Bitte wähle alle 3 Begriffe aus!';
+        return;
+      }
+      if (s1 === 'faehnchen' && s2 === 'hals' && s3 === 'kopf') {
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 Perfekt! 1 = Fähnchen, 2 = Notenhals, 3 = Notenkopf!';
+        addStars(3);
+        playChime();
+        fireConfetti();
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = '❌ Schau nochmal genau: Unten ist der Kopf, in der Mitte der Hals, oben das Fähnchen!';
+        playTone(260, 0.2);
+      }
+    }
+
+    // NOTEN-WERKSTATT (Seite 8: Verändere die Notenköpfe!)
+    const NB_TASKS = [
+      { prompt: "Schreibe vier Achtelnoten!", expected: ['eighth', 'eighth', 'eighth', 'eighth'] },
+      { prompt: "Schreibe drei Viertelnoten!", expected: ['quarter', 'quarter', 'quarter'] },
+      { prompt: "Schreibe eine halbe Note!", expected: ['half'] },
+      { prompt: "Schreibe zwei ganze Noten!", expected: ['whole', 'whole'] },
+      { prompt: "Schreibe eine ganze Note und zwei halbe Noten!", expected: ['whole', 'half', 'half'] },
+      { prompt: "Schreibe drei Viertelnoten und zwei ganze Noten!", expected: ['quarter', 'quarter', 'quarter', 'whole', 'whole'] }
+    ];
+    let nbTaskIdx = 0;
+    let nbUserNotes = [];
+
+    function initNoteBuilderTask() {
+      const t = NB_TASKS[nbTaskIdx];
+      // Startet mit leeren ganzen Notenköpfen (wie auf Seite 8!)
+      nbUserNotes = t.expected.map(() => ({ filled: false, stem: false, flag: false }));
+      const pBox = document.getElementById('nbPromptBox');
+      if (pBox) pBox.textContent = t.prompt;
+      const fb = document.getElementById('nbFeedback');
+      if (fb) fb.textContent = '';
+      renderNoteBuilder();
+    }
+
+    function nextNoteBuilderTask() {
+      nbTaskIdx = (nbTaskIdx + 1) % NB_TASKS.length;
+      initNoteBuilderTask();
+    }
+
+    function getNoteTypeFromState(st) {
+      if (!st.filled && !st.stem && !st.flag) return 'whole';
+      if (!st.filled && st.stem && !st.flag) return 'half';
+      if (st.filled && st.stem && !st.flag) return 'quarter';
+      if (st.filled && st.stem && st.flag) return 'eighth';
+      return 'invalid';
+    }
+
+    function renderNoteBuilder() {
+      const row = document.getElementById('nbNotesRow');
+      if (!row) return;
+      if (nbUserNotes.length === 0) {
+        initNoteBuilderTask();
+        return;
+      }
+
+      row.innerHTML = nbUserNotes.map((st, idx) => {
+        const type = getNoteTypeFromState(st);
+        const typeNames = { whole: 'Ganze Note', half: 'Halbe Note', quarter: 'Viertelnote', eighth: 'Achtelnote', invalid: 'Unfertig' };
+        return `
+          <div style="background: #ffffff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 112px;">
+            <svg width="64" height="72" viewBox="0 0 64 72">
+              <ellipse cx="26" cy="54" rx="12" ry="8" fill="${st.filled ? '#0f172a' : 'none'}" stroke="#0f172a" stroke-width="3" transform="rotate(-15 26 54)"/>
+              ${st.stem ? `<line x1="37" y1="52" x2="37" y2="10" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>` : ''}
+              ${st.flag ? `<path d="M 37 10 Q 56 18 50 38 Q 47 24 37 19 Z" fill="#0f172a"/>` : ''}
+            </svg>
+            <span style="font-size: 11px; font-weight: 800; color: ${type === 'invalid' ? '#dc2626' : '#0f172a'};">${typeNames[type]}</span>
+            <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
+              <button onclick="toggleNbProp(${idx}, 'filled')" class="btn btn-secondary" style="padding: 4px 6px; font-size: 11px; ${st.filled ? 'background:#dbeafe; color:#1e40af; border:1px solid #60a5fa;' : ''}">
+                ${st.filled ? '⚫ Ausgefüllt' : '⚪ Leer'}
+              </button>
+              <button onclick="toggleNbProp(${idx}, 'stem')" class="btn btn-secondary" style="padding: 4px 6px; font-size: 11px; ${st.stem ? 'background:#dbeafe; color:#1e40af; border:1px solid #60a5fa;' : ''}">
+                ${st.stem ? '📏 Mit Hals' : '➖ Ohne Hals'}
+              </button>
+              <button onclick="toggleNbProp(${idx}, 'flag')" class="btn btn-secondary" style="padding: 4px 6px; font-size: 11px; ${st.flag ? 'background:#dbeafe; color:#1e40af; border:1px solid #60a5fa;' : ''}">
+                ${st.flag ? '🚩 Mit Fähnchen' : '✖ Ohne Fähnchen'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleNbProp(idx, prop) {
+      const st = nbUserNotes[idx];
+      if (!st) return;
+      st[prop] = !st[prop];
+      if (prop === 'flag' && st.flag) st.stem = true; // Fähnchen braucht Hals
+      if (prop === 'stem' && !st.stem) st.flag = false;
+      playTone(480, 0.06);
+      renderNoteBuilder();
+    }
+
+    function checkNoteBuilder() {
+      const t = NB_TASKS[nbTaskIdx];
+      const fb = document.getElementById('nbFeedback');
+      let allOk = true;
+      for (let i = 0; i < t.expected.length; i++) {
+        if (getNoteTypeFromState(nbUserNotes[i]) !== t.expected[i]) {
+          allOk = false;
+          break;
+        }
+      }
+      if (allOk) {
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 Super! Alle Noten sehen genau richtig aus!';
+        addStars(3);
+        playChime();
+        fireConfetti();
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = '❌ Prüfe nochmal: Ganze (leer, kein Hals), Halbe (leer, Hals), Viertel (voll, Hals), Achtel (voll, Hals, Fähnchen)!';
+        playTone(260, 0.2);
+      }
+    }
+
+    // RHYTHMUSEXPERTE (Seite 11: Wahr oder Falsch?)
+    const EXPERT_STATEMENTS = [
+      { text: "Eine ganze Note dauert so lange wie zwei halbe Noten.", valid: true, why: "4 Schläge = 2 + 2 Schläge." },
+      { text: "Die ganze Note dauert so lange wie vier Viertelnoten.", valid: true, why: "4 Schläge = 1 + 1 + 1 + 1 Schläge." },
+      { text: "Die halbe Note dauert so lange wie drei Achtelnoten.", valid: false, why: "Eine halbe Note hat 2 Schläge, dafür braucht man 4 Achtelnoten (4 · ½ = 2)." },
+      { text: "Acht Achtelnoten dauern so lange wie vier Viertelnoten.", valid: true, why: "Beides sind zusammen 4 Schläge!" },
+      { text: "Die ganze Note dauert doppelt so lange wie eine halbe Note.", valid: true, why: "4 Schläge sind das Doppelte von 2 Schlägen." },
+      { text: "Zwei Viertelnoten dauern so lange wie eine halbe Note.", valid: true, why: "1 + 1 = 2 Schläge." },
+      { text: "Die Achtelnote dauert achtmal so lange wie die ganze Note.", valid: false, why: "Umgekehrt! Die ganze Note dauert achtmal so lange wie eine Achtelnote." },
+      { text: "Zwei Achtelnoten dauern so lange wie eine Viertelnote.", valid: true, why: "½ + ½ = 1 Schlag." }
+    ];
+    const expertAnswers = {};
+
+    function renderExpertQuiz() {
+      const cont = document.getElementById('expertListContainer');
+      if (!cont) return;
+      cont.innerHTML = EXPERT_STATEMENTS.map((st, idx) => `
+        <div id="expRow-${idx}" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 13.5px; font-weight: 800; color: #1e293b; flex: 1; min-width: 200px;">${idx + 1}. ${st.text}</span>
+            <div style="display: flex; gap: 6px;">
+              <button onclick="setExpertChoice(${idx}, true)" id="expBtnT-${idx}" class="btn btn-secondary" style="padding: 5px 12px; font-size: 12px;">✅ Richtig</button>
+              <button onclick="setExpertChoice(${idx}, false)" id="expBtnF-${idx}" class="btn btn-secondary" style="padding: 5px 12px; font-size: 12px;">❌ Falsch</button>
+            </div>
+          </div>
+          <div id="expSol-${idx}" class="hidden" style="font-size: 12px; font-weight: 700;"></div>
+        </div>
+      `).join('');
+    }
+
+    function setExpertChoice(idx, val) {
+      expertAnswers[idx] = val;
+      const bT = document.getElementById(`expBtnT-${idx}`);
+      const bF = document.getElementById(`expBtnF-${idx}`);
+      if (bT) bT.className = val ? 'btn btn-success' : 'btn btn-secondary';
+      if (bF) bF.className = !val ? 'btn btn-primary' : 'btn btn-secondary';
+      playTone(460, 0.05);
+    }
+
+    function checkExpertQuiz() {
+      let ok = 0;
+      EXPERT_STATEMENTS.forEach((st, idx) => {
+        const row = document.getElementById(`expRow-${idx}`);
+        const sol = document.getElementById(`expSol-${idx}`);
+        const ans = expertAnswers[idx];
+        const isCorrect = (ans === st.valid);
+        if (sol) {
+          sol.classList.remove('hidden');
+          sol.style.color = isCorrect ? '#15803d' : '#dc2626';
+          sol.textContent = `${isCorrect ? '✅ Richtig!' : '❌ Leider falsch:'} ${st.why}`;
+        }
+        if (row) {
+          row.style.borderColor = isCorrect ? '#22c55e' : '#ef4444';
+          row.style.background = isCorrect ? '#f0fdf4' : '#fef2f2';
+        }
+        if (isCorrect) ok++;
+      });
+      addStars(ok);
+      if (ok === EXPERT_STATEMENTS.length) {
+        addStars(5);
+        playChime();
+        fireConfetti();
+      } else {
+        playTone(ok > 4 ? 520 : 280, 0.2);
+      }
+    }
+
+    // =========================================================
+    // MODUL 7: NOTEN-WAAGE (Seite 10)
+    // =========================================================
+    const SCALE_QUIZZES = [
+      { left: ['eighth', 'eighth'], right: ['quarter'] }, // 1 == 1
+      { left: ['half'], right: ['whole'] }, // 2 != 4
+      { left: ['whole'], right: ['half', 'half'] }, // 4 == 4
+      { left: ['half', 'half'], right: ['quarter', 'quarter', 'quarter'] }, // 4 != 3
+      { left: ['quarter', 'quarter', 'quarter', 'quarter'], right: ['whole'] }, // 4 == 4
+      { left: ['eighth', 'half'], right: ['whole'] }, // 2.5 != 4
+      { left: ['half'], right: ['quarter', 'quarter'] }, // 2 == 2
+      { left: ['quarter', 'quarter', 'eighth', 'eighth'], right: ['half', 'half'] }, // 3 != 4
+      { left: ['whole'], right: ['quarter', 'quarter', 'eighth', 'quarter'] }, // 4 != 3.5
+      { left: ['half', 'quarter'], right: ['quarter', 'quarter', 'eighth', 'eighth'] } // 3 == 3
+    ];
+    let scaleMode = 'quiz';
+    let scaleQuizIdx = 0;
+    let freeLeftNotes = [];
+    let freeRightNotes = [];
+
+    function setScaleMode(mode) {
+      scaleMode = mode;
+      document.getElementById('scModeBtn-quiz').className = (mode === 'quiz') ? 'btn btn-primary' : 'btn btn-secondary';
+      document.getElementById('scModeBtn-free').className = (mode === 'free') ? 'btn btn-primary' : 'btn btn-secondary';
+      document.getElementById('scaleQuizControls').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('scaleFreeControls').classList.toggle('hidden', mode !== 'free');
+      renderScale();
+    }
+
+    function sumScaleNotes(arr) {
+      return arr.reduce((acc, t) => acc + (NOTE_BEATS_MAP[t] || 0), 0);
+    }
+
+    function renderScale(revealTilt = false) {
+      const leftArr = (scaleMode === 'quiz') ? SCALE_QUIZZES[scaleQuizIdx].left : freeLeftNotes;
+      const rightArr = (scaleMode === 'quiz') ? SCALE_QUIZZES[scaleQuizIdx].right : freeRightNotes;
+      const leftPan = document.getElementById('scaleLeftPan');
+      const rightPan = document.getElementById('scaleRightPan');
+      const beam = document.getElementById('scaleBeam');
+      const tri = document.getElementById('scaleTriangle');
+      if (!leftPan || !rightPan || !beam || !tri) return;
+
+      leftPan.innerHTML = leftArr.length ? leftArr.map((t, i) => `
+        <span ${scaleMode === 'free' ? `onclick="removeScaleNote('left', ${i})" title="Entfernen"` : ''} style="cursor:${scaleMode==='free'?'pointer':'default'}; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:2px;">
+          ${makeNoteIconSVG(t, 32)}
+        </span>
+      `).join('') : '<span style="font-size:12px; color:#94a3b8;">Leer</span>';
+
+      rightPan.innerHTML = rightArr.length ? rightArr.map((t, i) => `
+        <span ${scaleMode === 'free' ? `onclick="removeScaleNote('right', ${i})" title="Entfernen"` : ''} style="cursor:${scaleMode==='free'?'pointer':'default'}; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:2px;">
+          ${makeNoteIconSVG(t, 32)}
+        </span>
+      `).join('') : '<span style="font-size:12px; color:#94a3b8;">Leer</span>';
+
+      const lSum = sumScaleNotes(leftArr);
+      const rSum = sumScaleNotes(rightArr);
+
+      if (scaleMode === 'free' || revealTilt) {
+        if (lSum === rSum) {
+          beam.style.transform = 'rotate(0deg)';
+          tri.setAttribute('fill', '#22c55e');
+        } else if (lSum > rSum) {
+          beam.style.transform = 'rotate(-10deg)';
+          tri.setAttribute('fill', '#ef4444');
+        } else {
+          beam.style.transform = 'rotate(10deg)';
+          tri.setAttribute('fill', '#ef4444');
+        }
+      } else {
+        // Im Quiz vor der Antwort neutral waagerecht + graues Dreieck
+        beam.style.transform = 'rotate(0deg)';
+        tri.setAttribute('fill', '#e2e8f0');
+      }
+
+      if (scaleMode === 'free') {
+        document.getElementById('scLeftSum').textContent = lSum;
+        document.getElementById('scRightSum').textContent = rSum;
+        const st = document.getElementById('scaleFreeStatus');
+        if (lSum === rSum) {
+          st.style.background = '#dcfce7';
+          st.style.color = '#15803d';
+          st.textContent = `🟢 Im Gleichgewicht! (${lSum} Schläge = ${rSum} Schläge)`;
+        } else {
+          st.style.background = '#fee2e2';
+          st.style.color = '#b91c1c';
+          st.textContent = `🔴 Nicht im Gleichgewicht (${lSum} Schläge ${lSum > rSum ? '>' : '<'} ${rSum} Schläge)`;
+        }
+      }
+    }
+
+    function answerScaleQuiz(userBalanced) {
+      const q = SCALE_QUIZZES[scaleQuizIdx];
+      const lSum = sumScaleNotes(q.left);
+      const rSum = sumScaleNotes(q.right);
+      const actualBalanced = (lSum === rSum);
+      const fb = document.getElementById('scaleQuizFeedback');
+      renderScale(true);
+
+      if (userBalanced === actualBalanced) {
+        fb.style.color = '#15803d';
+        fb.textContent = `🎉 Richtig! Links: ${lSum} Schläge, Rechts: ${rSum} Schläge.`;
+        addStars(2);
+        playChime();
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = `❌ Schau auf die Waage: Links ${lSum} Schläge, Rechts ${rSum} Schläge.`;
+        playTone(260, 0.2);
+      }
+    }
+
+    function nextScaleQuiz() {
+      scaleQuizIdx = (scaleQuizIdx + 1) % SCALE_QUIZZES.length;
+      const fb = document.getElementById('scaleQuizFeedback');
+      if (fb) fb.textContent = '';
+      renderScale(false);
+    }
+
+    function addScaleNote(side, type) {
+      if (side === 'left') freeLeftNotes.push(type);
+      else freeRightNotes.push(type);
+      playTone(side === 'left' ? 440 : 523.25, 0.08);
+      renderScale(true);
+    }
+
+    function removeScaleNote(side, idx) {
+      if (side === 'left') freeLeftNotes.splice(idx, 1);
+      else freeRightNotes.splice(idx, 1);
+      renderScale(true);
+    }
+
+    function clearFreeScale() {
+      freeLeftNotes = [];
+      freeRightNotes = [];
+      renderScale(true);
+    }
+
+    // =========================================================
+    // MODUL 8: ORFF-INSTRUMENTE (HOLZ, METALL, FELL, S. 12–13)
+    // =========================================================
+    const ORFF_INSTRUMENTS = [
+      { id: 'kastagnetten', name: 'Kastagnetten', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🌰', desc: 'Zwei Holzschalen, die aufeinander klappern.' },
+      { id: 'rassel', name: 'Rassel (Maracas)', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🪇', desc: 'Gefüllte Holzrassel zum Schütteln.' },
+      { id: 'guiro', name: 'Guiro (Rührholz)', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🥖', desc: 'Geriffeltes Holzrohr zum Ratschen.' },
+      { id: 'klanghoelzer', name: 'Klanghölzer (Claves)', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🥢', desc: 'Zwei runde Hartholzstäbe zum Zusammenschlagen.' },
+      { id: 'holzblock', name: 'Holzblocktrommel', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🪵', desc: 'Hohler Holzblock mit Schlägel.' },
+      { id: 'xylofon', name: 'Xylofon', cat: 'holz', catLabel: '🪵 Holzklinger', icon: '🎹', desc: 'Klangstäbe aus Holz (griech. xylon = Holz).' },
+      { id: 'becken', name: 'Becken', cat: 'metall', catLabel: '🔔 Metallklinger', icon: '📀', desc: 'Zwei runde Metallteller zum Zusammenschlagen.' },
+      { id: 'schellenkranz', name: 'Schellenkranz', cat: 'metall', catLabel: '🔔 Metallklinger', icon: '⭕', desc: 'Ring mit kleinen Metallschellen.' },
+      { id: 'triangel', name: 'Triangel', cat: 'metall', catLabel: '🔔 Metallklinger', icon: '🔺', desc: 'Dreieckiger Metallstab, klingt hell und lange.' },
+      { id: 'metallofon', name: 'Metallofon', cat: 'metall', catLabel: '🔔 Metallklinger', icon: '🎼', desc: 'Klangstäbe aus Metall mit weichem Klang.' },
+      { id: 'glockenspiel', name: 'Glockenspiel', cat: 'metall', catLabel: '🔔 Metallklinger', icon: '🔔', desc: 'Kleine helle Metallplättchen.' },
+      { id: 'handpauke', name: 'Handpauke', cat: 'fell', catLabel: '🥁 Fellklinger', icon: '🥁', desc: 'Flache Trommel mit gespanntem Trommelfell.' },
+      { id: 'bongos', name: 'Bongos', cat: 'fell', catLabel: '🥁 Fellklinger', icon: '🪘', desc: 'Zwei verbundene kleine Fell-Trommeln.' }
+    ];
+
+    function playOrffSound(id) {
+      if (!isSoundOn) return;
+      try {
+        const ctx = getAudio();
+        const now = ctx.currentTime;
+
+        if (id === 'klanghoelzer' || id === 'holzblock' || id === 'kastagnetten') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(id === 'kastagnetten' ? 1400 : id === 'klanghoelzer' ? 1800 : 850, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+          g.gain.setValueAtTime(0.6, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.08);
+          if (id === 'kastagnetten') {
+            setTimeout(() => {
+              const o2 = ctx.createOscillator(); const g2 = ctx.createGain();
+              o2.type = 'triangle'; o2.frequency.setValueAtTime(1450, ctx.currentTime);
+              g2.gain.setValueAtTime(0.5, ctx.currentTime); g2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+              o2.connect(g2); g2.connect(ctx.destination); o2.start(); o2.stop(ctx.currentTime + 0.07);
+            }, 90);
+          }
+        } else if (id === 'rassel' || id === 'guiro' || id === 'schellenkranz' || id === 'becken') {
+          // Rausch-Synthese für Schütteln / Ratschen / Metall-Zischen
+          const len = id === 'becken' ? 0.9 : 0.25;
+          const buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const env = id === 'guiro' ? (Math.sin(i / 180) > 0 ? 1 : 0.1) : 1;
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = id === 'schellenkranz' ? 5000 : id === 'becken' ? 3500 : id === 'guiro' ? 1800 : 4000;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.5, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + len);
+          src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+          src.start(now);
+        } else if (id === 'triangel' || id === 'glockenspiel' || id === 'metallofon') {
+          const base = id === 'triangel' ? 1950 : id === 'glockenspiel' ? 1046.5 : 523.25;
+          [1, 2.76, 4.1].forEach((ratio, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(base * ratio, now);
+            g.gain.setValueAtTime(0.35 / (idx + 1), now);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + (id === 'triangel' ? 1.4 : 0.9));
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 1.5);
+          });
+        } else if (id === 'xylofon') {
+          [523.25, 659.25, 783.99].forEach((f, idx) => {
+            setTimeout(() => playTone(f, 0.16), idx * 90);
+          });
+        } else if (id === 'handpauke' || id === 'bongos') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          const startF = id === 'handpauke' ? 170 : 280;
+          osc.frequency.setValueAtTime(startF, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+          g.gain.setValueAtTime(0.8, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.32);
+        }
+      } catch (e) {}
+    }
+
+    function switchOrffMode(mode) {
+      ['studio', 'sort', 'ear'].forEach(m => {
+        document.getElementById(`orffSec-${m}`).classList.toggle('hidden', m !== mode);
+        const btn = document.getElementById(`orffBtn-${m}`);
+        btn.className = (m === mode) ? 'btn btn-primary' : 'btn btn-secondary';
+        if (m === mode) btn.style.background = '#2563eb';
+        else btn.style.background = '';
+      });
+      if (mode === 'sort') nextOrffSort();
+      if (mode === 'ear') newOrffEarTask();
+    }
+
+    function renderOrffStudio() {
+      const grid = document.getElementById('orffStudioGrid');
+      if (!grid) return;
+      grid.innerHTML = ORFF_INSTRUMENTS.map(inst => `
+        <div class="orff-card orff-${inst.cat}" onclick="playOrffSound('${inst.id}')">
+          <span style="font-size: 38px; line-height: 1.1;">${inst.icon}</span>
+          <strong style="font-size: 13.5px; color: #0f172a; text-align: center;">${inst.name}</strong>
+          <span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); border: 1px solid #cbd5e1;">${inst.catLabel}</span>
+          <span style="font-size: 11px; color: #475569; text-align: center;">${inst.desc}</span>
+        </div>
+      `).join('');
+    }
+
+    let orffSortIdx = 0;
+    let orffSortScore = 0;
+
+    function nextOrffSort() {
+      orffSortIdx = Math.floor(Math.random() * ORFF_INSTRUMENTS.length);
+      const inst = ORFF_INSTRUMENTS[orffSortIdx];
+      const card = document.getElementById('orffSortCard');
+      if (card) {
+        card.innerHTML = `
+          <span style="font-size: 56px;">${inst.icon}</span>
+          <strong style="font-size: 20px; color: #0f172a;">${inst.name}</strong>
+          <button onclick="playOrffSound('${inst.id}')" class="btn btn-secondary" style="font-size: 12px;">🔊 Klang anhören</button>
+        `;
+      }
+      const fb = document.getElementById('orffSortFeedback');
+      if (fb) fb.textContent = '';
+    }
+
+    function answerOrffSort(chosenCat) {
+      const inst = ORFF_INSTRUMENTS[orffSortIdx];
+      const fb = document.getElementById('orffSortFeedback');
+      if (chosenCat === inst.cat) {
+        orffSortScore++;
+        document.getElementById('orffSortScore').textContent = `Richtig: ${orffSortScore}`;
+        fb.style.color = '#15803d';
+        fb.textContent = `🎉 Richtig! ${inst.name} gehört zu: ${inst.catLabel}!`;
+        addStars(1);
+        playChime();
+        setTimeout(nextOrffSort, 1100);
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = `❌ Fast! Überlege: Woraus wird bei „${inst.name}“ der Ton erzeugt?`;
+        playTone(260, 0.2);
+      }
+    }
+
+    let orffEarTarget = null;
+    function newOrffEarTask() {
+      // Wähle distinkt klingende Instrumente
+      const distinct = ['triangel', 'handpauke', 'klanghoelzer', 'rassel', 'xylofon', 'becken', 'bongos'];
+      const pool = ORFF_INSTRUMENTS.filter(i => distinct.includes(i.id));
+      orffEarTarget = pool[Math.floor(Math.random() * pool.length)];
+
+      const choices = [orffEarTarget];
+      while (choices.length < 4) {
+        const r = pool[Math.floor(Math.random() * pool.length)];
+        if (!choices.includes(r)) choices.push(r);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById('orffEarChoices');
+      if (grid) {
+        grid.innerHTML = choices.map(c => `
+          <button onclick="answerOrffEar('${c.id}')" class="orff-card">
+            <span style="font-size: 32px;">${c.icon}</span>
+            <strong style="font-size: 13px; color: #1e293b;">${c.name}</strong>
+          </button>
+        `).join('');
+      }
+      const fb = document.getElementById('orffEarFeedback');
+      if (fb) fb.textContent = '';
+      playOrffEarTarget();
+    }
+
+    function playOrffEarTarget() {
+      if (orffEarTarget) playOrffSound(orffEarTarget.id);
+    }
+
+    function answerOrffEar(chosenId) {
+      const fb = document.getElementById('orffEarFeedback');
+      if (!orffEarTarget || !fb) return;
+      if (chosenId === orffEarTarget.id) {
+        fb.style.color = '#15803d';
+        fb.textContent = `🎉 Super gehört! Das war: ${orffEarTarget.name}!`;
+        addStars(2);
+        playChime();
+        fireConfetti();
+        setTimeout(newOrffEarTask, 1400);
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = `❌ Nicht ganz! Hör nochmal genau hin!`;
+        playTone(260, 0.2);
+      }
+    }
+
+    // =========================================================
     // INITIALISIERUNG BEI LADEN
     // =========================================================
     window.onload = function() {
@@ -1876,6 +2823,11 @@
       initPianoKeys('songPianoKeysContainer', true);
       renderSheetMusic();
       renderSongSheet();
+      renderNoteHouse();
+      initNoteBuilderTask();
+      renderExpertQuiz();
+      renderScale(false);
+      renderOrffStudio();
     };
   </script>
 </body>
