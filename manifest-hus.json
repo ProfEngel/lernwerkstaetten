@@ -1,0 +1,29 @@
+{
+  "name": "HUS-Werkstatt: Wetter",
+  "short_name": "HUS-Wetter",
+  "description": "Interaktive Grundschul-HUS-Werkstatt Klasse 3: Thema Wetter (4 Wettererscheinungen, Wolkenformen, Wasserkreislauf, Niederschläge, Gewitter & Blitz-Donner-Rechner)",
+  "start_url": "./hus.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f9ff",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
