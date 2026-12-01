@@ -486,27 +486,31 @@
 
         <!-- 4 Info-Karten zum Anklicken -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
-          <div onclick="selectCloudType('cirrus')" id="clCard-cirrus" style="background: #eff6ff; border: 2px solid #60a5fa; border-radius: 16px; padding: 12px; cursor: pointer;">
+          <div onclick="selectCloudType('cirrus')" id="clCard-cirrus" style="background: #eff6ff; border: 2px solid #60a5fa; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
+            <img src="./img-wolke-feder.jpg" alt="Federwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #93c5fd;">
             <strong style="color: #1e40af; font-size: 14px;">🪶 Federwolken (Cirruswolken)</strong>
-            <p style="margin: 6px 0 0 0; font-size: 12px; color: #334155; line-height: 1.4;">
+            <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gehören zu den <strong>höchsten Wolken</strong>. Sie bestehen aus feinen <strong>Eiskristallen</strong> und schweben wie ein Schleier am Himmel.
             </p>
           </div>
-          <div onclick="selectCloudType('cumulus')" id="clCard-cumulus" style="background: #f0f9ff; border: 2px solid #38bdf8; border-radius: 16px; padding: 12px; cursor: pointer;">
+          <div onclick="selectCloudType('cumulus')" id="clCard-cumulus" style="background: #f0f9ff; border: 2px solid #38bdf8; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
+            <img src="./img-wolke-haufen.jpg" alt="Haufenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #7dd3fc;">
             <strong style="color: #0369a1; font-size: 14px;">🐑 Haufenwolken (Cumulus)</strong>
-            <p style="margin: 6px 0 0 0; font-size: 12px; color: #334155; line-height: 1.4;">
+            <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Mittelhohe Wolken. Sie heißen auch <strong>Schönwetterwolken</strong> und verändern oft ihre Form.
             </p>
           </div>
-          <div onclick="selectCloudType('altocumulus')" id="clCard-altocumulus" style="background: #f8fafc; border: 2px solid #94a3b8; border-radius: 16px; padding: 12px; cursor: pointer;">
+          <div onclick="selectCloudType('altocumulus')" id="clCard-altocumulus" style="background: #f8fafc; border: 2px solid #94a3b8; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
+            <img src="./img-wolke-schaefchen.jpg" alt="Schäfchenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1;">
             <strong style="color: #475569; font-size: 14px;">☁️ Schäfchenwolken</strong>
-            <p style="margin: 6px 0 0 0; font-size: 12px; color: #334155; line-height: 1.4;">
+            <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gehören auch zu den mittelhohen Wolken, bestehen aus Eiskristallen und Regentropfen. Sie kündigen oft <strong>schlechtes Wetter</strong> an.
             </p>
           </div>
-          <div onclick="selectCloudType('cumulonimbus')" id="clCard-cumulonimbus" style="background: #f1f5f9; border: 2px solid #475569; border-radius: 16px; padding: 12px; cursor: pointer;">
+          <div onclick="selectCloudType('cumulonimbus')" id="clCard-cumulonimbus" style="background: #f1f5f9; border: 2px solid #475569; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
+            <img src="./img-wolke-gewitter.jpg" alt="Gewitterwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #64748b;">
             <strong style="color: #1e293b; font-size: 14px;">⛈️ Gewitterwolken</strong>
-            <p style="margin: 6px 0 0 0; font-size: 12px; color: #334155; line-height: 1.4;">
+            <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gewaltige, tiefe Wolken dicht über der Erde. Sie kündigen <strong>Regen, Donner, Blitz und Sturmböen</strong> an.
             </p>
           </div>
@@ -690,19 +694,40 @@
         <div style="display: flex; align-items: center; gap: 12px;">
           <img src="./img-hus-strategeme.jpg" alt="Schlauer Fuchs" onerror="this.style.display='none'" style="width: 72px; height: 72px; object-fit: cover; border-radius: 16px; border: 2px solid #fb923c; box-shadow: 0 2px 8px rgba(234,88,12,0.18);">
           <div>
-            <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #9a3412;">Schlaue Strategeme (Mit Köpfchen statt nur mit Kraft!)</h2>
-            <span style="font-size: 12px; color: #c2410c; font-weight: 700;">Ein Strategem ist ein besonders kluger Trick, mit dem man Probleme löst – so schlau wie ein Fuchs!</span>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #9a3412;">Alle 36 Schlauen Strategeme (Schritt für Schritt!)</h2>
+            <span style="font-size: 12px; color: #c2410c; font-weight: 700;">Mit Köpfchen statt nur mit Kraft – entdecke immer 1 Kapitel (6 Tricks) oder übe einzeln auf der Lernkarte!</span>
           </div>
         </div>
-        <div style="display: flex; gap: 6px;">
-          <button onclick="switchStrategemMode('cards')" id="stBtn-cards" class="btn btn-primary" style="background: #ea580c; padding: 6px 12px; font-size: 12px;">🃏 Tricks entdecken</button>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button onclick="switchStrategemMode('cards')" id="stBtn-cards" class="btn btn-primary" style="background: #ea580c; padding: 6px 12px; font-size: 12px;">📚 Kapitel (je 6)</button>
+          <button onclick="switchStrategemMode('single')" id="stBtn-single" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🎴 Einzel-Karte</button>
           <button onclick="switchStrategemMode('quiz')" id="stBtn-quiz" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🎯 Strategem-Quiz</button>
         </div>
       </div>
 
-      <!-- KARTEN-ANSICHT -->
-      <div id="stSec-cards" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px;">
-        <!-- 9 kindgerechte Strategeme mit SVG-Bildern per JS -->
+      <!-- KAPITEL-FILTER (IMMER NUR 6 AUF EINMAL) -->
+      <div id="stChapterBar" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff7ed; padding: 8px 12px; border-radius: 14px; border: 1.5px solid #fed7aa;">
+        <span style="font-size: 11px; font-weight: 900; color: #9a3412; text-transform: uppercase;">Kapitel:</span>
+        <button onclick="selectStrategemChapter(1)" id="stChap-1" class="btn btn-primary" style="background:#ea580c; padding:5px 10px; font-size:11.5px;">1️⃣ Vorbereitung (1–6)</button>
+        <button onclick="selectStrategemChapter(2)" id="stChap-2" class="btn btn-secondary" style="padding:5px 10px; font-size:11.5px;">2️⃣ Ideen (7–12)</button>
+        <button onclick="selectStrategemChapter(3)" id="stChap-3" class="btn btn-secondary" style="padding:5px 10px; font-size:11.5px;">3️⃣ Timing (13–18)</button>
+        <button onclick="selectStrategemChapter(4)" id="stChap-4" class="btn btn-secondary" style="padding:5px 10px; font-size:11.5px;">4️⃣ Verwandlung (19–24)</button>
+        <button onclick="selectStrategemChapter(5)" id="stChap-5" class="btn btn-secondary" style="padding:5px 10px; font-size:11.5px;">5️⃣ Team (25–30)</button>
+        <button onclick="selectStrategemChapter(6)" id="stChap-6" class="btn btn-secondary" style="padding:5px 10px; font-size:11.5px;">6️⃣ Meister (31–36)</button>
+      </div>
+
+      <!-- KARTEN-ANSICHT (NUR AKTUELLES KAPITEL = 6 KARTEN) -->
+      <div id="stSec-cards" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px;"></div>
+
+      <!-- EINZEL-KARTE FOKUS-ANSICHT (1 VON 36) -->
+      <div id="stSec-single" class="hidden" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 480px;">
+          <button onclick="stepSingleStrategem(-1)" class="btn btn-secondary" style="padding: 7px 14px; font-size: 13px;">◀ Zurück</button>
+          <span id="stSingleIndexBadge" class="font-num" style="font-weight: 800; color: #9a3412; background: #ffedd5; padding: 4px 12px; border-radius: 10px;">Strategem 1 / 36</span>
+          <button onclick="stepSingleStrategem(1)" class="btn btn-secondary" style="padding: 7px 14px; font-size: 13px;">Weiter ▶</button>
+        </div>
+        <div id="stSingleCardMount" style="width: 100%; max-width: 480px;"></div>
+        <button onclick="randomSingleStrategem()" class="btn btn-secondary" style="font-size: 12.5px;">🎲 Zufälliges Strategem ziehen</button>
       </div>
 
       <!-- QUIZ-ANSICHT -->
@@ -726,8 +751,8 @@
     // =========================================================
     if ('serviceWorker' in navigator) {
       const swCode = `
-        const CACHE_NAME = 'hus-wetter-offline-v3';
-        const ASSETS = ['./', './hus.html', './manifest-hus.json', './img-hus-wetter.jpg', './img-hus-strategeme.jpg', './index.html', './lesen.html', './musik.html'];
+        const CACHE_NAME = 'hus-wetter-offline-v4';
+        const ASSETS = ['./', './hus.html', './manifest-hus.json', './img-hus-wetter.jpg', './img-hus-strategeme.jpg', './img-wolke-feder.jpg', './img-wolke-haufen.jpg', './img-wolke-schaefchen.jpg', './img-wolke-gewitter.jpg', './index.html', './lesen.html', './musik.html'];
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
           self.skipWaiting();
@@ -1470,170 +1495,76 @@
     }
 
     // =========================================================
-    // MODUL 6: SCHLAUE STRATEGEME FÜR 3. KLÄSSLER
+    // MODUL 6: ALLE 36 SCHLAUEN STRATEGEME (DIDAKTISCH IN 6 KAPITELN)
     // =========================================================
-    const STRATEGEMS_DB = [
-      {
-        id: 'ablenkung',
-        nr: 'Strategem 6',
-        title: 'Der Ablenkungs-Trick',
-        saying: '„Im Osten lärmen, im Westen angreifen“',
-        meaning: 'Du lenkst die Aufmerksamkeit in eine Richtung, um auf der anderen Seite ganz leicht vorbeizukommen!',
-        example: 'Beim Fußball schaust du kurz nach links, damit der Verteidiger dorthin läuft – und dribbelst blitzschnell rechts vorbei!',
-        quizPrompt: 'Leon will beim Fußball am Verteidiger vorbei. Er täuscht an, nach links zu laufen, passt aber blitzschnell nach rechts!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#eff6ff; border-radius:12px;">
-          <circle cx="48" cy="42" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-          <text x="48" y="47" font-size="14" text-anchor="middle" class="anim-pulse">👀</text>
-          <path d="M 70 42 L 105 22" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
-          <text x="118" y="25" font-size="11" font-weight="800" fill="#64748b">Finte! (Links)</text>
-          <path d="M 70 46 Q 110 72 170 52" stroke="#16a34a" stroke-width="4" fill="none"/>
-          <polygon points="178,49 166,46 170,58" fill="#16a34a"/>
-          <text x="195" y="54" font-size="18" text-anchor="middle" class="anim-bob">⚽</text>
-        </svg>`
-      },
-      {
-        id: 'leere_stadt',
-        nr: 'Strategem 32',
-        title: 'Ruhe bewahren (Die leere Stadt)',
-        saying: '„Ganz ruhig bleiben und lächeln“',
-        meaning: 'Wenn jemand dich erschrecken oder ärgern will und du bleibst völlig gelassen, verliert der andere sofort den Mut!',
-        example: 'Ein großer Angeber will dich auf dem Pausenhof ärgern. Du bleibst ganz ruhig und lächelst entspannt – sofort wird es ihm langweilig!',
-        quizPrompt: 'Ein Mitschüler will Mia ärgern und brummt sie laut an. Mia bleibt völlig gelassen, lächelt ruhig und liest weiter – da geht der Mitschüler einfach weg.',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fdf2f8; border-radius:12px;">
-          <rect x="25" y="28" width="60" height="44" fill="#fbcfe8" stroke="#db2777" stroke-width="2" rx="4"/>
-          <rect x="45" y="46" width="20" height="26" fill="#ffffff"/>
-          <text x="55" y="22" font-size="16" text-anchor="middle" class="anim-bob">😌🎵</text>
-          <text x="155" y="48" font-size="12" font-weight="800" fill="#9d174d" text-anchor="middle">Ganz ruhig = Super stark!</text>
-        </svg>`
-      },
-      {
-        id: 'backstein_jade',
-        nr: 'Strategem 17',
-        title: 'Kleines geben, Großes gewinnen',
-        saying: '„Einen Backstein werfen, um Jade zu bekommen“',
-        meaning: 'Wenn du zuerst etwas Kleines gibst oder teilst, bekommst du oft etwas viel Wertvolleres zurück!',
-        example: 'Du leihst jemandem freiwillig deinen Ersatz-Radiergummi – und gewinnst dafür einen tollen neuen Freund!',
-        quizPrompt: 'Tim teilt in der Pause ein Stück seiner Brezel mit dem neuen Mitschüler. Am nächsten Tag hilft ihm der neue Freund bei einer schweren Matheaufgabe!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fffbeb; border-radius:12px;">
-          <rect x="28" y="32" width="34" height="20" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2" class="anim-slide"/>
-          <text x="45" y="68" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">Kleines</text>
-          <path d="M 75 42 L 135 42" stroke="#f59e0b" stroke-width="3"/>
-          <polygon points="142,42 132,36 132,48" fill="#f59e0b"/>
-          <text x="172" y="48" font-size="26" text-anchor="middle" class="anim-pulse">💎</text>
-          <text x="172" y="68" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">Großes!</text>
-        </svg>`
-      },
-      {
-        id: 'aus_nichts',
-        nr: 'Strategem 7',
-        title: 'Aus wenig viel machen',
-        saying: '„Aus dem Nichts etwas Tolles schaffen“',
-        meaning: 'Auch wenn scheinbar nichts da ist, kannst du mit Fantasie aus einfachen Dingen etwas Großartiges erfinden!',
-        example: 'Auf dem Schulhof liegt kein Ball? Aus ein paar Stöcken, Steinen und Kreide erfindest du einfach ein spannendes Hüpf-Spiel für alle!',
-        quizPrompt: 'Es regnet und alle Brettspiele sind kaputt. Emma nimmt leere Pappkartons und malt in 5 Minuten ein eigenes Riesenspiel für alle Kinder!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#f0fdf4; border-radius:12px;">
-          <rect x="30" y="30" width="36" height="32" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 2"/>
-          <text x="48" y="51" font-size="14" text-anchor="middle">📦</text>
-          <text x="95" y="48" font-size="16" font-weight="900" fill="#16a34a" class="anim-pulse">➔ 💡 ➔</text>
-          <text x="165" y="52" font-size="28" text-anchor="middle" class="anim-bob">🏰</text>
-        </svg>`
-      },
-      {
-        id: 'leiter_weg',
-        nr: 'Strategem 28',
-        title: 'Kein Zurück / Ablenkung weglegen',
-        saying: '„Auf das Dach locken und die Leiter wegziehen“',
-        meaning: 'Wenn du ein Ziel wirklich erreichen willst, räumst du jede Ausrede und Ablenkung aus dem Weg!',
-        example: 'Du willst für die Klassenarbeit üben? Leg das Tablet ins andere Zimmer – so ziehst du der Ablenkung einfach die Leiter weg!',
-        quizPrompt: 'Paul will unbedingt seine Hausaufgaben in 20 Minuten schaffen. Deshalb legt er sein Spielzeug vorher in den Schrank und schließt die Tür ab!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fef2f2; border-radius:12px;">
-          <polygon points="30,45 65,18 100,45" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
-          <rect x="40" y="45" width="50" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-          <text x="65" y="64" font-size="14" text-anchor="middle" class="anim-pulse">🎯</text>
-          <text x="155" y="46" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">Keine Ausreden mehr!</text>
-        </svg>`
-      },
-      {
-        id: 'geliehenes_werkzeug',
-        nr: 'Strategem 3',
-        title: 'Schlau Hilfe nutzen',
-        saying: '„Mit einem geliehenen Werkzeug arbeiten“',
-        meaning: 'Du musst nicht alles mit eigener Muskelkraft allein schaffen – schlaue Köpfe nutzen gute Werkzeuge oder Teamarbeit!',
-        example: 'Ein schwerer Bücherkarton ist allein viel zu schwer – du holst geschickt den Rollwagen des Hausmeisters oder zwei Freunde!',
-        quizPrompt: 'Die 3. Klasse soll 30 schwere Blumentöpfe in den Schulgarten tragen. Statt einzeln zu schleppen, holt Noah einen Bollerwagen!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#f0f9ff; border-radius:12px;">
-          <text x="55" y="50" font-size="26" text-anchor="middle" class="anim-slide">🐜🐜</text>
-          <text x="105" y="47" font-size="14" font-weight="900" fill="#0284c7">+</text>
-          <text x="160" y="50" font-size="26" text-anchor="middle" class="anim-bob">🛒</text>
-        </svg>`
-      },
-      {
-        id: 'im_trueben_fischen',
-        nr: 'Strategem 20',
-        title: 'Im Chaos den Überblick behalten',
-        saying: '„Im trüben Wasser einen Fisch fangen“',
-        meaning: 'Wenn alle anderen durcheinanderlaufen und aufgeregt sind, bleibst du ruhig und findest genau das, was wichtig ist!',
-        example: 'Beim Aufräumen rennen alle wild umher. Du schnappst dir ganz in Ruhe zuerst deine Stifte und bist als Erster fertig!',
-        quizPrompt: 'Beim Schatzsuchen im Wald rennen alle Kinder wild durcheinander. Lea schaut in Ruhe auf den Kompass und findet die Schatzkiste sofort!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#ecfeff; border-radius:12px;">
-          <path d="M 15 48 Q 50 35 85 48 Q 120 60 155 48 Q 185 38 205 48" stroke="#06b6d4" stroke-width="3" fill="none"/>
-          <text x="65" y="44" font-size="20" text-anchor="middle" class="anim-sun">🌀</text>
-          <text x="155" y="54" font-size="24" text-anchor="middle" class="anim-slide">🐠✨</text>
-        </svg>`
-      },
-      {
-        id: 'zikade_huelle',
-        nr: 'Strategem 21',
-        title: 'Plan schlau ändern',
-        saying: '„Die Zikade wirft ihre alte Hülle ab“',
-        meaning: 'Wenn ein alter Plan nicht mehr passt, hältst du nicht stur daran fest, sondern verwandelst deine Idee in etwas Besseres!',
-        example: 'Dein erster Entwurf fürs Plakat geht schief? Kein Problem! Alte Idee weglegen und blitzschnell mit neuer Energie frisch starten!',
-        quizPrompt: 'Die Rakete aus Pappe kippt immer um. Statt zu schimpfen, baut Ben sie einfach in ein schnelles Mond-Auto mit 4 Rädern um!',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#faf5ff; border-radius:12px;">
-          <text x="50" y="50" font-size="24" text-anchor="middle">🐛</text>
-          <text x="110" y="48" font-size="16" font-weight="900" fill="#9333ea">➔</text>
-          <text x="170" y="52" font-size="26" text-anchor="middle" class="anim-flutter">🦋</text>
-        </svg>`
-      },
-      {
-        id: 'weggehen',
-        nr: 'Strategem 36',
-        title: 'Klug ausweichen',
-        saying: '„Weggehen ist manchmal die allerbeste Wahl“',
-        meaning: 'Einem sinnlosen Streit aus dem Weg zu gehen ist kein Zeichen von Schwäche, sondern richtig schlau!',
-        example: 'Wenn jemand extrem wütend ist und schreit, gehst du ruhig weg und spielst woanders weiter – später kann man wieder normal reden!',
-        quizPrompt: 'Zwei Kinder streiten sich laut um eine Schaukel und werden richtig wütend. Jonas denkt: „Das bringt nichts!“ und geht lieber auf die Rutsche.',
-        svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#f0fdf4; border-radius:12px;">
-          <text x="48" y="48" font-size="22" text-anchor="middle">⛈️😠</text>
-          <path d="M 80 44 L 138 44" stroke="#16a34a" stroke-width="3"/>
-          <polygon points="145,44 135,38 135,50" fill="#16a34a"/>
-          <text x="176" y="48" font-size="22" text-anchor="middle" class="anim-slide">🌞🏃</text>
-        </svg>`
-      }
-    ];
-
-    let currentStrategemTarget = null;
-
-    function switchStrategemMode(mode) {
-      document.getElementById('stSec-cards').classList.toggle('hidden', mode !== 'cards');
-      document.getElementById('stSec-quiz').classList.toggle('hidden', mode !== 'quiz');
-      const bC = document.getElementById('stBtn-cards');
-      const bQ = document.getElementById('stBtn-quiz');
-      bC.className = (mode === 'cards') ? 'btn btn-primary' : 'btn btn-secondary';
-      bQ.className = (mode === 'quiz') ? 'btn btn-primary' : 'btn btn-secondary';
-      bC.style.background = (mode === 'cards') ? '#ea580c' : '';
-      bQ.style.background = (mode === 'quiz') ? '#ea580c' : '';
-      if (mode === 'quiz') newStrategemQuiz();
+    function makeAnimStrategemSVG(leftEmoji, midSymbol, rightEmoji, bg, animL = 'anim-bob', animR = 'anim-pulse') {
+      return `<svg width="100%" height="78" viewBox="0 0 220 78" style="background:${bg}; border-radius:12px;">
+        <text x="48" y="47" font-size="24" text-anchor="middle" class="${animL}">${leftEmoji}</text>
+        <text x="110" y="45" font-size="15" font-weight="900" fill="#64748b" text-anchor="middle">${midSymbol}</text>
+        <text x="172" y="47" font-size="24" text-anchor="middle" class="${animR}">${rightEmoji}</text>
+      </svg>`;
     }
 
-    function renderStrategemsGrid() {
-      const grid = document.getElementById('stSec-cards');
-      if (!grid) return;
-      grid.innerHTML = STRATEGEMS_DB.map(st => `
+    const STRATEGEMS_DB = [
+      // KAPITEL 1: VORBEREITUNG (1-6)
+      { id: 's1', ch: 1, nr: 'Strategem 1', title: 'Im Offenen verstecken', saying: '„Ganz normal tun, dann fällt nichts auf“', meaning: 'Wer ganz entspannt und selbstverständlich handelt, macht niemanden misstrauisch.', example: 'Beim Versteckspiel läufst du ruhig und ganz normal an der Bank vorbei, statt hektisch zu rennen!', quizPrompt: 'Beim Versteckspiel bleibt Tom ganz ruhig und spaziert entspannt zum sicheren Baum – niemand achtet auf ihn!', svg: makeAnimStrategemSVG('🚶‍♂️', '➔ 🌳 ➔', '🙈', '#eff6ff', 'anim-slide', 'anim-bob') },
+      { id: 's2', ch: 1, nr: 'Strategem 2', title: 'Umweg zum Ziel', saying: '„Wenn vorne zu ist, nimm den Seitenweg“', meaning: 'Manchmal kommt man über einen klugen Umweg viel schneller ans Ziel als mit dem Kopf durch die Wand.', example: 'Bei einer schweren Matheaufgabe rechnest du zuerst die leichte Nachbaraufgabe!', quizPrompt: 'Statt 6 · 8 direkt zu raten, rechnet Mia erst die leichte 5 · 8 = 40 und zählt 8 dazu!', svg: makeAnimStrategemSVG('🧱', '⤴️ 💡', '🎯', '#f0f9ff', 'anim-bob', 'anim-pulse') },
+      { id: 's3', ch: 1, nr: 'Strategem 3', title: 'Schlau Hilfe nutzen', saying: '„Mit geliehenem Werkzeug arbeiten“', meaning: 'Du musst nicht alles allein schleppen – schlaue Köpfe nutzen Werkzeuge oder Teamarbeit!', example: 'Statt 30 Blumentöpfe einzeln zu tragen, holst du den Bollerwagen.', quizPrompt: 'Die 3. Klasse soll schwere Bücherkisten tragen. Noah holt einfach den Rollwagen vom Hausmeister!', svg: makeAnimStrategemSVG('🐜🐜', '+', '🛒', '#f0f9ff', 'anim-slide', 'anim-bob') },
+      { id: 's4', ch: 1, nr: 'Strategem 4', title: 'Ausgeruht abwarten', saying: '„Erst Kraft sammeln, dann starten“', meaning: 'Wer vor einer Aufgabe ruhig bleibt und Kraft spart, ist am Ende klar im Vorteil.', example: 'Vor dem Wettlauf rennst du nicht vorher schon wild herum, sondern atmest tief durch!', quizPrompt: 'Vor dem Staffellauf sitzen alle anderen schon außer Atem. Leo dehnt sich ruhig und sprintet dann allen davon!', svg: makeAnimStrategemSVG('😌💤', '➔ ⚡ ➔', '🏃‍♂️🏆', '#fefce8', 'anim-bob', 'anim-slide') },
+      { id: 's5', ch: 1, nr: 'Strategem 5', title: 'Schnell helfen im Durcheinander', saying: '„Eine Chance beim Helfen nutzen“', meaning: 'Wenn etwas durcheinandergeht, bleibst du aufmerksam und packst als Erster richtig an.', example: 'Jemandem fällt das Mäppchen runter – du hilfst sofort und ihr werdet Freunde!', quizPrompt: 'Auf dem Flur fallen Hefte herunter. Alle laufen vorbei, nur Lena hilft blitzschnell und findet ein tolles Team!', svg: makeAnimStrategemSVG('📚💥', '➔ 🤝 ➔', '😊✨', '#fff7ed', 'anim-bob', 'anim-pulse') },
+      { id: 's6', ch: 1, nr: 'Strategem 6', title: 'Der Ablenkungs-Trick', saying: '„Im Osten lärmen, im Westen angreifen“', meaning: 'Du lenkst die Aufmerksamkeit in eine Richtung, um auf der anderen Seite vorbeizukommen!', example: 'Beim Fußball schaust du nach links und dribbelst rechts vorbei!', quizPrompt: 'Leon will beim Fußball am Verteidiger vorbei. Er täuscht nach links an und passt blitzschnell nach rechts!', svg: makeAnimStrategemSVG('👀⬅️', '⚡', '⚽➡️', '#eff6ff', 'anim-pulse', 'anim-slide') },
+
+      // KAPITEL 2: IDEEN & FANTASIE (7-12)
+      { id: 's7', ch: 2, nr: 'Strategem 7', title: 'Aus wenig viel machen', saying: '„Aus dem Nichts etwas Tolles schaffen“', meaning: 'Mit Fantasie erfindest du auch aus ganz einfachen Dingen etwas Großartiges!', example: 'Kein Ball da? Aus Stöcken, Steinen und Kreide wird ein neues Hüpf-Spiel!', quizPrompt: 'Alle Spiele sind kaputt. Emma baut aus leeren Pappkartons in 5 Minuten ein Riesenspiel für alle!', svg: makeAnimStrategemSVG('📦', '➔ 💡 ➔', '🏰', '#f0fdf4', 'anim-bob', 'anim-pulse') },
+      { id: 's8', ch: 2, nr: 'Strategem 8', title: 'Im Stillen üben', saying: '„Offen normal arbeiten, heimlich überraschen“', meaning: 'Während andere nicht damit rechnen, übst du leise für eine tolle Überraschung.', example: 'Du übst zu Hause heimlich einen Zaubertrick für das Klassenfest!', quizPrompt: 'Niemand ahnt etwas, bis Max auf dem Sommerfest plötzlich einen perfekten Kartentrick vorführt!', svg: makeAnimStrategemSVG('🤫📖', '➔ ✨ ➔', '🎩🎉', '#faf5ff', 'anim-bob', 'anim-pulse') },
+      { id: 's9', ch: 2, nr: 'Strategem 9', title: 'Erst ruhig beobachten', saying: '„Das Geschehen vom sicheren Ufer anschauen“', meaning: 'Bei einem Streit nicht sofort mitmischen, sondern erstmal von außen schauen, worum es geht.', example: 'Auf dem Schulhof schimpfen zwei Kinder – du schaust kurz zu und merkst, dass es nur ein Missverständnis war.', quizPrompt: 'Alle rufen durcheinander. Ben wartet kurz ab, beobachtet genau und erkennt sofort die Lösung!', svg: makeAnimStrategemSVG('🔥💬', '👀', '🧘‍♂️💡', '#f0f9ff', 'anim-pulse', 'anim-bob') },
+      { id: 's10', ch: 2, nr: 'Strategem 10', title: 'Mit Freundlichkeit gewinnen', saying: '„Ein freundliches Lächeln öffnet jede Tür“', meaning: 'Auch wenn jemand grimmig schaut – bleib super höflich und freundlich, das macht ihn sprachlos!', example: 'Ein griesgrämiger Nachbar meckert. Du grüßt besonders freundlich und lächelst – da lächelt er zurück!', quizPrompt: 'Obwohl alle schlechte Laune haben, sagt Paula super nett „Guten Morgen!“ – sofort sind alle wieder fröhlich!', svg: makeAnimStrategemSVG('😠', '➔ 😊 ➔', '🥰☀️', '#fdf2f8', 'anim-bob', 'anim-pulse') },
+      { id: 's11', ch: 2, nr: 'Strategem 11', title: 'Kleines opfern, Großes retten', saying: '„Einen Bauern abgeben, um das Spiel zu gewinnen“', meaning: 'Manchmal gibt man freiwillig etwas Kleines her, um das große Ziel zu erreichen.', example: 'Beim Schach gibst du einen kleinen Bauern her, um danach die Dame zu retten!', quizPrompt: 'Beim Brettspiel gibt Tim ein kleines Feld auf, damit seine Hauptfigur sicher ins Ziel kommt!', svg: makeAnimStrategemSVG('♟️', '➔ 🛡️ ➔', '👑🏆', '#fffbeb', 'anim-slide', 'anim-pulse') },
+      { id: 's12', ch: 2, nr: 'Strategem 12', title: 'Kleine Chance mitnehmen', saying: '„Was auf dem Weg liegt, schlau einpacken“', meaning: 'Wenn sich unterwegs eine kleine, nützliche Gelegenheit bietet, nutze sie sofort!', example: 'Noch 5 Minuten bis zur Pause? Schnell noch 3 Einmaleins-Aufgaben im Kopf üben!', quizPrompt: 'Der Bus hat 5 Minuten Verspätung. Sara nutzt die Wartezeit und lernt sofort ihre 5 Lernwörter!', svg: makeAnimStrategemSVG('⏱️5m', '➔ ✨ ➔', '🎓⭐', '#ecfeff', 'anim-pulse', 'anim-bob') },
+
+      // KAPITEL 3: ÜBERRASCHUNG & TIMING (13-18)
+      { id: 's13', ch: 3, nr: 'Strategem 13', title: 'Erst vorsichtig testen', saying: '„Auf das Gras klopfen, um zu schauen“', meaning: 'Bevor du loslegst, probierst du erst vorsichtig aus, was passiert.', example: 'Im Freibad erst mit einem Zeh testen, wie kalt das Wasser wirklich ist!', quizPrompt: 'Bevor er über den Bach springt, prüft Lukas mit einem Stock, ob der Stein auch fest liegt!', svg: makeAnimStrategemSVG('🥢', '➔ ❓ ➔', '🐸✅', '#f0fdf4', 'anim-bob', 'anim-pulse') },
+      { id: 's14', ch: 3, nr: 'Strategem 14', title: 'Alte Idee neu beleben', saying: '„Altes Spiel mit neuen Regeln frisch machen“', meaning: 'Man muss nicht immer alles neu erfinden – oft macht eine alte Idee mit einem neuen Dreh riesigen Spaß!', example: 'Das alte „Fangen“ wird mit „Versteinern“ wieder zum besten Pausenspiel!', quizPrompt: 'Das langweilige Memory-Spiel wird plötzlich super spannend, weil die Kinder es auf Zeit spielen!', svg: makeAnimStrategemSVG('🎲🕰️', '➔ ✨ ➔', '🎮🎉', '#eff6ff', 'anim-bob', 'anim-flutter') },
+      { id: 's15', ch: 3, nr: 'Strategem 15', title: 'Aus der Reserve locken', saying: '„Den Tiger vom Berg in die Ebene locken“', meaning: 'Wenn jemand an seinem sicheren Platz klebt, locke ihn mit einer interessanten Aufgabe heraus.', example: 'Beim Fangenspiel steht der Fänger immer vor der Tür – ihr ruft von der anderen Seite, bis er weggeht!', quizPrompt: 'Der Torwart steht bombenfest auf der Linie. Durch einen kurzen Pass lockt das Team ihn ein Stück nach vorn!', svg: makeAnimStrategemSVG('⛰️🐯', '➔ 🎶 ➔', '🌾🏃', '#fff7ed', 'anim-bob', 'anim-slide') },
+      { id: 's16', ch: 3, nr: 'Strategem 16', title: 'Erst loslassen, dann gewinnen', saying: '„Wer zu fest klammert, verliert“', meaning: 'Wenn man jemanden nicht bedrängt, sondern kurz in Ruhe lässt, kommt er oft freiwillig zurück.', example: 'Dein Freund will kurz allein spielen? Lass ihn in Ruhe – nach 10 Minuten kommt er von selbst wieder!', quizPrompt: 'Das scheue Kätzchen läuft weg, wenn man es jagt. Mia setzt sich still hin – und schon kommt es zu ihr!', svg: makeAnimStrategemSVG('🤲💨', '➔ ⏳ ➔', '🐱❤️', '#fdf2f8', 'anim-bob', 'anim-pulse') },
+      { id: 's17', ch: 3, nr: 'Strategem 17', title: 'Kleines geben, Großes gewinnen', saying: '„Einen Backstein werfen, um Jade zu bekommen“', meaning: 'Wenn du zuerst etwas Kleines teilst, bekommst du oft etwas viel Schöneres zurück!', example: 'Du teilst ein Stück Brezel – und gewinnst einen neuen Freund!', quizPrompt: 'Tim teilt ein Stück Brezel mit dem neuen Mitschüler. Am nächsten Tag hilft ihm der neue Freund bei Mathe!', svg: makeAnimStrategemSVG('🧱', '➔ 💛 ➔', '💎', '#fffbeb', 'anim-slide', 'anim-pulse') },
+      { id: 's18', ch: 3, nr: 'Strategem 18', title: 'Das Wichtigste zuerst', saying: '„Zuerst das Hauptproblem lösen“', meaning: 'Verzettele dich nicht in 100 Kleinigkeiten, sondern packe zuerst die wichtigste Aufgabe an!', example: 'Erst den Schulranzen für morgen packen, danach entspannt spielen!', quizPrompt: 'Vor dem Ausflug stehen 10 Dinge an. Clara sucht zuerst ihre Wanderschuhe, der Rest ist dann ganz leicht!', svg: makeAnimStrategemSVG('1️⃣🔑', '➔ ✅ ➔', '📋✨', '#f0f9ff', 'anim-pulse', 'anim-bob') },
+
+      // KAPITEL 4: CHAOS & VERWANDLUNG (19-24)
+      { id: 's19', ch: 4, nr: 'Strategem 19', title: 'Ursache abstellen', saying: '„Das Holz unter dem kochenden Topf wegziehen“', meaning: 'Statt immer nur am Ergebnis herumzudoktern, löst man die eigentliche Ursache des Problems!', example: 'Ihr streitet immer wieder über die Spieluhr? Einfach kurz wegräumen, schon ist Ruhe!', quizPrompt: 'Die Kinder streiten ständig, wer den roten Stift bekommt. Die Lehrerin legt einfach 3 rote Stifte hin!', svg: makeAnimStrategemSVG('🍲🔥', '➔ ✋ ➔', '😌❄️', '#fef2f2', 'anim-bob', 'anim-pulse') },
+      { id: 's20', ch: 4, nr: 'Strategem 20', title: 'Im Chaos den Überblick behalten', saying: '„Im trüben Wasser einen Fisch fangen“', meaning: 'Wenn alle anderen aufgeregt durcheinanderlaufen, bleibst du ruhig und findest genau das Richtige!', example: 'Beim Aufräumen rennen alle umher – du räumst ruhig deinen Tisch auf und bist als Erster fertig!', quizPrompt: 'Beim Schatzsuchen rennen alle wild los. Lea schaut ruhig auf die Karte und findet den Schatz zuerst!', svg: makeAnimStrategemSVG('🌀', '➔ 🧘 ➔', '🐠✨', '#ecfeff', 'anim-sun', 'anim-slide') },
+      { id: 's21', ch: 4, nr: 'Strategem 21', title: 'Plan schlau ändern', saying: '„Die Zikade wirft ihre alte Hülle ab“', meaning: 'Wenn ein Plan nicht klappt, klebst du nicht daran fest, sondern verwandelst deine Idee in etwas Besseres!', example: 'Die Papp-Rakete kippt immer um? Bau sie einfach in ein schnelles Mond-Auto um!', quizPrompt: 'Der Turm stürzt immer ein. Ben verwandelt die Bausteine blitzschnell in eine tolle lange Brücke!', svg: makeAnimStrategemSVG('🐛', '➔ ✨ ➔', '🦋', '#faf5ff', 'anim-bob', 'anim-flutter') },
+      { id: 's22', ch: 4, nr: 'Strategem 22', title: 'Alle Fehlerquellen schließen', saying: '„Die Tür zumachen, damit nichts entwischt“', meaning: 'Prüfe alle Seiten und mache die Sache komplett wasserdicht!', example: 'Nach der Matheaufgabe machst du kurz die Umkehraufgabe – so entwischt kein Flüchtigkeitsfehler!', quizPrompt: 'Vor der Abgabe der Klassenarbeit checkt Jan noch einmal alle Aufgaben rückwärts und findet einen Fehler!', svg: makeAnimStrategemSVG('🚪🔒', '➔ 🔍 ➔', '💯✅', '#f0fdf4', 'anim-bob', 'anim-pulse') },
+      { id: 's23', ch: 4, nr: 'Strategem 23', title: 'Freunde von weiter weg holen', saying: '„Sich mit den Nachbarn von weiter weg verbünden“', meaning: 'Manchmal hilft es, auch Kinder aus anderen Gruppen oder Klassen mit ins Boot zu holen.', example: 'Für das Fußballturnier fragt ihr auch zwei schnelle Kinder aus der Parallelklasse!', quizPrompt: 'Bei der Schulrallye tut sich die 3a mit zwei Kindern aus der 3b zusammen – gemeinsam lösen sie jedes Rätsel!', svg: makeAnimStrategemSVG('🏫👧', '🤝', '👦🏫', '#eff6ff', 'anim-slide', 'anim-bob') },
+      { id: 's24', ch: 4, nr: 'Strategem 24', title: 'Zusammen stärker sein', saying: '„Gemeinsam denselben Weg gehen“', meaning: 'Wenn zwei Kinder ihre Stärken verbinden, schaffen sie etwas, das allein unmöglich war!', example: 'Einer kann super malen, der andere super schreiben – zusammen wird das Plakat perfekt!', quizPrompt: 'Lina schreibt die Geschichte und Max zeichnet die Bilder – zusammen gewinnen sie den Buchwettbewerb!', svg: makeAnimStrategemSVG('🎨', '+', '✍️ = 🏆', '#fffbeb', 'anim-bob', 'anim-pulse') },
+
+      // KAPITEL 5: ZUSAMMENHALT & KLUGHEIT (25-30)
+      { id: 's25', ch: 5, nr: 'Strategem 25', title: 'Schwache Stellen stark machen', saying: '„Wackelige Balken durch starke Stützen ersetzen“', meaning: 'Suche die schwächste Stelle deines Projekts und verbessere sie gezielt!', example: 'Beim Vortrag stotterst du noch am Anfang? Übe genau die ersten 3 Sätze zehnmal!', quizPrompt: 'Die Murmelbahn bleibt immer in der zweiten Kurve stecken. Lukas baut dort eine höhere Bande ein – perfekt!', svg: makeAnimStrategemSVG('🏚️', '➔ 🔧 ➔', '🏛️💪', '#f8fafc', 'anim-bob', 'anim-pulse') },
+      { id: 's26', ch: 5, nr: 'Strategem 26', title: 'Durch eine Geschichte zeigen', saying: '„Durch ein Beispiel lernen lassen“', meaning: 'Statt jemandem direkt Vorwürfe zu machen, erzählt man eine nette Geschichte mit einer klaren Lehre.', example: 'Eine Fabel vom Fuchs und Raben zeigt ohne Schimpfen, warum man nicht angeben sollte.', quizPrompt: 'Statt zu meckern, erzählt Oma eine lustige Geschichte über zwei streitende Bären – alle Kinder verstehen es sofort!', svg: makeAnimStrategemSVG('📖🦊', '➔ 💬 ➔', '💡😊', '#fff7ed', 'anim-bob', 'anim-pulse') },
+      { id: 's27', ch: 5, nr: 'Strategem 27', title: 'Still zuhören & beobachten', saying: '„Lieber leise bleiben und genau aufpassen“', meaning: 'Man muss nicht immer sofort alles besser wissen – wer still zuhört, lernt am meisten!', example: 'Beim neuen Spiel hörst du erst ganz aufmerksam alle Regeln an, bevor du loslegst.', quizPrompt: 'Alle reden durcheinander. Hanna hört still zu, merkt sich jeden Hinweis und löst das Rätsel!', svg: makeAnimStrategemSVG('🤫👂', '➔ 🧠 ➔', '🌟✅', '#f0f9ff', 'anim-bob', 'anim-pulse') },
+      { id: 's28', ch: 5, nr: 'Strategem 28', title: 'Ablenkung weglegen', saying: '„Auf das Dach locken und die Leiter wegziehen“', meaning: 'Räume jede Ablenkung aus dem Weg, damit du dein Ziel sicher erreichst!', example: 'Tablet ins andere Zimmer legen, solange die Hausaufgaben noch offen sind!', quizPrompt: 'Paul legt sein Spielzeug in den Schrank und schließt die Tür ab, bis er alle 10 Rechenaufgaben fertig hat!', svg: makeAnimStrategemSVG('🏠🪜', '➔ 🚫📱 ➔', '🎯✅', '#fef2f2', 'anim-bob', 'anim-pulse') },
+      { id: 's29', ch: 5, nr: 'Strategem 29', title: 'Kleines schön schmücken', saying: '„Blüten auf einen kahlen Baum zaubern“', meaning: 'Mit etwas Mühe, Farben und Liebe zum Detail wird auch etwas Einfaches richtig beeindruckend!', example: 'Ein schlichter Text wird mit bunten Überschriften und kleinen Zeichnungen zum Hingucker!', quizPrompt: 'Aus einem einfachen Zettel macht Ella mit bunten Rahmen und kleinen Sternen eine wunderschöne Einladung!', svg: makeAnimStrategemSVG('🪵', '➔ 🎨🌸 ➔', '🌳✨', '#fdf2f8', 'anim-bob', 'anim-flutter') },
+      { id: 's30', ch: 5, nr: 'Strategem 30', title: 'Vom Neuling zum Anführer', saying: '„Erst mithelfen, dann Verantwortung übernehmen“', meaning: 'Wenn du in einer Gruppe neu bist, hilfst du zuerst nett mit – bald vertrauen dir alle!', example: 'Im neuen Verein räumst du die Bälle mit weg und wirst schnell zum Mannschaftskapitän gewählt!', quizPrompt: 'Am ersten Tag in der Theater-AG hilft Jonas beim Kulissen-Tragen. Bald darf er sogar die Hauptrolle spielen!', svg: makeAnimStrategemSVG('🙋‍♂️', '➔ 🤝 ➔', '👑⚽', '#f0fdf4', 'anim-slide', 'anim-pulse') },
+
+      // KAPITEL 6: MEISTER-TRICKS & RUHE (31-36)
+      { id: 's31', ch: 6, nr: 'Strategem 31', title: 'Mit netten Worten überzeugen', saying: '„Ein liebes Wort wirkt stärker als Geschrei“', meaning: 'Freundlichkeit, ein „Bitte“ und ein echtes Kompliment überzeugen viel besser als Schimpfen.', example: 'Statt „Gib mir sofort den Stift!“ sagst du „Darf ich deinen tollen grünen Stift kurz ausleihen?“', quizPrompt: 'Mit einem netten Lächeln und einem freundlichen „Bitte“ darf Marie beim Backen die erste Plätzchenform aussuchen!', svg: makeAnimStrategemSVG('🗣️💐', '➔ ❤️ ➔', '🤝😊', '#fdf2f8', 'anim-bob', 'anim-pulse') },
+      { id: 's32', ch: 6, nr: 'Strategem 32', title: 'Ruhe bewahren (Die leere Stadt)', saying: '„Ganz ruhig bleiben und lächeln“', meaning: 'Wenn jemand dich ärgern will und du bleibst völlig gelassen, verliert der andere sofort die Lust!', example: 'Ein Angeber will dich erschrecken – du lächelst ruhig und liest weiter!', quizPrompt: 'Ein Mitschüler brummt Mia laut an. Mia bleibt völlig entspannt, lächelt ruhig und er geht einfach weg!', svg: makeAnimStrategemSVG('🏰', '😌🎵', '😎✨', '#fdf2f8', 'anim-bob', 'anim-pulse') },
+      { id: 's33', ch: 6, nr: 'Strategem 33', title: 'Missverständnisse klären', saying: '„Gerüchte auflösen, bevor Streit entsteht“', meaning: 'Wenn zwei Menschen aneinander vorbeireden, hilft man ihnen durch ehrliches Nachfragen!', example: 'Zwei Freunde sind sauer, weil jeder dachte, der andere hätte ihn vergessen – du bringst beide ins Gespräch!', quizPrompt: 'Tim und Max reden nicht mehr miteinander. Emma fragt beide kurz und merkt: Es war nur ein Missverständnis!', svg: makeAnimStrategemSVG('💬❓', '➔ 🕊️ ➔', '🤝💛', '#eff6ff', 'anim-bob', 'anim-pulse') },
+      { id: 's34', ch: 6, nr: 'Strategem 34', title: 'Freiwillig mal zurückstecken', saying: '„Wer einmal abgibt, gewinnt das Vertrauen aller“', meaning: 'Wenn du freiwillig einmal auf etwas verzichtest, merken alle, wie fair und zuverlässig du bist!', example: 'Beim Spiel gibt es nur noch einen Platz – du lässt freiwillig jemand anderen vor!', quizPrompt: 'Es gibt nur noch ein Stück Kuchen. Leo gibt es seinem kleinen Bruder ab – alle finden das super fair!', svg: makeAnimStrategemSVG('🍰', '➔ 🎁 ➔', '🌟❤️', '#fffbeb', 'anim-slide', 'anim-pulse') },
+      { id: 's35', ch: 6, nr: 'Strategem 35', title: 'Mehrere Tricks verbinden', saying: '„Eine Kette aus schlauen Ideen bauen“', meaning: 'Die besten Problemlöser verbinden gleich mehrere kluge Schritte hintereinander!', example: 'Erst in Ruhe beobachten (9), dann im Team anpacken (3) und zwischendurch freundlich bleiben (10)!', quizPrompt: 'Für das Schulfest plant die Klasse zuerst genau (18), teilt die Arbeit im Team (24) und gestaltet alles bunt (29)!', svg: makeAnimStrategemSVG('💡1️⃣', '🔗 💡2️⃣ 🔗', '💡3️⃣🏆', '#faf5ff', 'anim-bob', 'anim-pulse') },
+      { id: 's36', ch: 6, nr: 'Strategem 36', title: 'Klug ausweichen', saying: '„Weggehen ist manchmal die allerbeste Wahl“', meaning: 'Einem sinnlosen Streit aus dem Weg zu gehen ist kein Verlieren, sondern super klug!', example: 'Wenn jemand völlig wütend schreit, gehst du ruhig weg und spielst woanders weiter!', quizPrompt: 'Zwei Kinder streiten sich laut um eine Schaukel. Jonas denkt: „Das bringt nichts!“ und geht lieber auf die Rutsche.', svg: makeAnimStrategemSVG('⛈️😠', '➔ 🏃 ➔', '🌞😊', '#f0fdf4', 'anim-bob', 'anim-slide') }
+    ];
+
+    let currentStrategemChapter = 1;
+    let currentStrategemSingleIdx = 0;
+    let currentStrategemTarget = null;
+
+    function renderStrategemCardHTML(st) {
+      return `
         <div onclick="playTone(540, 0.06)" style="background:#ffffff; border:2px solid #fed7aa; border-radius:18px; padding:12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 3px 10px rgba(234,88,12,0.06);">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
             <strong style="font-size:14.5px; color:#9a3412;">${st.title}</strong>
-            <span style="font-size:10.5px; font-weight:800; background:#ffedd5; color:#c2410c; padding:2px 8px; border-radius:999px;">${st.nr}</span>
+            <span style="font-size:10.5px; font-weight:800; background:#ffedd5; color:#c2410c; padding:2px 8px; border-radius:999px; white-space:nowrap;">${st.nr}</span>
           </div>
           ${st.svg}
           <div style="font-size:11.5px; font-weight:800; color:#ea580c; font-style:italic;">${st.saying}</div>
@@ -1642,7 +1573,66 @@
             <strong>🏫 Beispiel:</strong> ${st.example}
           </div>
         </div>
-      `).join('');
+      `;
+    }
+
+    function selectStrategemChapter(ch) {
+      currentStrategemChapter = ch;
+      [1, 2, 3, 4, 5, 6].forEach(i => {
+        const b = document.getElementById(`stChap-${i}`);
+        if (b) {
+          b.className = (i === ch) ? 'btn btn-primary' : 'btn btn-secondary';
+          b.style.background = (i === ch) ? '#ea580c' : '';
+        }
+      });
+      renderStrategemsGrid();
+      playTone(500, 0.05);
+    }
+
+    function switchStrategemMode(mode) {
+      document.getElementById('stSec-cards').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('stSec-single').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('stSec-quiz').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('stChapterBar').classList.toggle('hidden', mode !== 'cards');
+
+      ['cards', 'single', 'quiz'].forEach(m => {
+        const b = document.getElementById(`stBtn-${m}`);
+        if (b) {
+          b.className = (m === mode) ? 'btn btn-primary' : 'btn btn-secondary';
+          b.style.background = (m === mode) ? '#ea580c' : '';
+        }
+      });
+
+      if (mode === 'cards') renderStrategemsGrid();
+      if (mode === 'single') renderSingleStrategem();
+      if (mode === 'quiz') newStrategemQuiz();
+    }
+
+    function renderStrategemsGrid() {
+      const grid = document.getElementById('stSec-cards');
+      if (!grid) return;
+      const chapterItems = STRATEGEMS_DB.filter(s => s.ch === currentStrategemChapter);
+      grid.innerHTML = chapterItems.map(renderStrategemCardHTML).join('');
+    }
+
+    function renderSingleStrategem() {
+      const mount = document.getElementById('stSingleCardMount');
+      const badge = document.getElementById('stSingleIndexBadge');
+      const st = STRATEGEMS_DB[currentStrategemSingleIdx];
+      if (mount && st) mount.innerHTML = renderStrategemCardHTML(st);
+      if (badge) badge.textContent = `Strategem ${currentStrategemSingleIdx + 1} / ${STRATEGEMS_DB.length}`;
+    }
+
+    function stepSingleStrategem(delta) {
+      currentStrategemSingleIdx = (currentStrategemSingleIdx + delta + STRATEGEMS_DB.length) % STRATEGEMS_DB.length;
+      renderSingleStrategem();
+      playTone(520, 0.05);
+    }
+
+    function randomSingleStrategem() {
+      currentStrategemSingleIdx = Math.floor(Math.random() * STRATEGEMS_DB.length);
+      renderSingleStrategem();
+      playTone(580, 0.06);
     }
 
     function newStrategemQuiz() {
@@ -1668,7 +1658,7 @@
       if (!currentStrategemTarget || !fb) return;
       if (id === currentStrategemTarget.id) {
         fb.style.color = '#15803d';
-        fb.textContent = `🦊 Schlau kombiniert! Das ist „${currentStrategemTarget.title}“!`;
+        fb.textContent = `🦊 Schlau kombiniert! Das ist „${currentStrategemTarget.title}“ (${currentStrategemTarget.nr})!`;
         addStars(2);
         playChime();
         fireConfetti();
@@ -1692,6 +1682,7 @@
       renderThunderSafety();
       renderThunderCrossword();
       renderStrategemsGrid();
+      renderSingleStrategem();
     };
   </script>
 </body>
