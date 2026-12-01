@@ -4,9 +4,11 @@ Sammlung interaktiver, browserbasierter Lernwerkstätten für Kinder. Die Materi
 
 ## Aktuell enthalten
 
-### Mathe- & Lern-Werkstatt (Klasse 2–3)
+### Mathe- & Lern-Werkstatt (Klasse 1–3)
 
-Eine didaktisch aufbereitete Lernwerkstatt mit **fünf Lernbereichen** und **interaktiven 5er-Übungs-Nuggets**:
+Die Klassenwahl zeigt nur die passenden Matheübungen. In Klasse 1 geht es um Plus und Minus bis 20. Für Klasse 2 gibt es Rechnen bis 100, die Lern-Uhr und Euro & Cent. Für Klasse 3 stehen Rechnen bis 1000, Mal & Geteilt und Sachaufgaben bereit.
+
+Die Werkstatt enthält unter anderem folgende Lernbereiche und Übungs-Nuggets:
 
 - **🕰️ Lern-Uhr:**
   - Analoge und digitale Uhr synchron einstellen
@@ -57,19 +59,20 @@ In jedem der 5 Module können Kinder über den Reiter **🎯 5 Übungs-Nuggets**
    - Jede Aufgabe blendet ihren didaktischen Schritt-für-Schritt Rechenweg ein, sodass Fehler sofort verstanden werden.
 3. Über **🎲 Neue Aufgaben** kann beliebig oft ein neuer Aufgabensatz generiert werden.
 
-## Aufrufen & Nutzen
+## Aufrufen und installieren
 
-Die Lernwerkstatt ist online erreichbar unter:
+- [Alle Lernwerkstätten öffnen](https://profengel.github.io/lernwerkstaetten/start.html)
+- [App installieren](https://profengel.github.io/lernwerkstaetten/start.html#installieren)
 
-<https://profengel.github.io/lernwerkstaetten/>
+Mathe, Lesen, Musik und Heimat- und Sachunterricht stehen in der gemeinsamen App nach Klassenstufen bereit. Die bisherigen Links zu den einzelnen Werkstätten funktionieren weiterhin. In jeder Werkstatt erklären ProfEngel, Eve und Hugo den Einstieg als KI-Ansagen mit Transkripten.
 
-- **Tablet-optimiert:** Große Touch-Flächen, kindgerechte Typografie und intuitive Bedienung.
-- **Audio & Sterne:** Ton kann jederzeit über den Lautsprecher-Button an- oder ausgeschaltet werden. Gesammelte Sterne motivieren beim Üben.
-- **Offline-fähig:** Dank integriertem Service Worker kann die Seite auf Tablets / iPads zum Homescreen hinzugefügt werden und funktioniert ohne Internetverbindung.
+Beim ersten Öffnen mit Internet auf **Offline bereit** warten. Wenn der Browser die Installation anbietet, erscheint **App installieren**. Auf iPhone und iPad die Seite in Safari öffnen und **Teilen → Zum Home-Bildschirm** wählen. Die installierte App einmal online öffnen. Der Offline-Cache enthält auch Bilder, Ansagen und die Musikhörprobe.
 
 ## Lokal ansehen
 
-Einfach `index.html` direkt im Browser öffnen. Kein Build-Schritt oder Webserver erforderlich.
+Im Repository `python3 -m http.server 8000` starten und `http://localhost:8000/start.html` öffnen. Die Übungen, Installation und der Offline-Cache können so in einem aktuellen Browser getestet werden.
+
+Der Service Worker speichert eine feste Liste der öffentlichen Werkstattdateien. Bei einer Synchronisierung aus der Website wird seine Cache-Version aus genau diesen Dateien berechnet. Bei direkten Änderungen hier die Dateiliste in `sw.js` aktuell halten und `CACHE_VERSION` mit der Veröffentlichung ändern.
 
 ## Veröffentlichung
 

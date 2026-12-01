@@ -2,15 +2,17 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>HUS-Werkstatt: Wetter – Grundschule Klasse 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>HUS-Werkstatt für die 3. Klasse | ProfEngel Kids</title>
+  <meta name="description" content="Heimat- und Sachunterricht für die 3. Klasse: Wetter selbst einstellen, Wolken und Wasserkreislauf erkunden und schlaue Strategeme entdecken.">
+  <link rel="canonical" href="https://profengel.de/kids/werkstatt/hus.html">
 
   <!-- PWA & Mobile Icons -->
   <link rel="manifest" href="./manifest-hus.json">
   <meta name="theme-color" content="#0284c7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="HUS-Wetter">
+  <meta name="apple-mobile-web-app-title" content="HUS-Werkstatt">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 
@@ -108,46 +110,6 @@
       color: #ffffff;
       box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3);
     }
-    .nav-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-    @media (max-width: 680px) {
-      .nav-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-      }
-      .nav-tab {
-        padding: 7px 4px !important;
-        font-size: 11.5px !important;
-        border-radius: 14px !important;
-      }
-    }
-
-    .nav-tab {
-      background: #f0f9ff;
-      border: 2px solid transparent;
-      color: #0c4a6e;
-      padding: 10px 6px;
-      border-radius: 18px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab.active {
-      background: #0284c7;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
-      border-color: #0369a1;
-    }
-
     .btn {
       border: none;
       border-radius: 14px;
@@ -287,46 +249,78 @@
 
     .hidden { display: none !important; }
   </style>
+  <link rel="stylesheet" href="./werkstatt.css?v=7d3d96219ac8">
+  <script defer src="./pwa.js"></script>
+  <script defer src="./stimmen.js"></script>
 </head>
-<body>
+<body class="workshop-page">
 
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="app-shell">
+  <div class="app-shell workshop-shell">
 
     <!-- HEADER -->
-    <header class="card" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 10px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e0f2fe; padding-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);">
-            🌦️
-          </div>
-          <div>
-            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #0c4a6e; line-height: 1.1;">HUS-Werkstatt</h1>
-            <span style="font-size: 11px; color: #0369a1; font-weight: 700;">Heimat- und Sachunterricht Klasse 3 • Wetter • Strategeme & mehr</span>
-          </div>
+    <header class="workshop-header">
+      <a class="workshop-brand" href="./start.html">← Alle Lernwerkstätten</a>
+      <div class="workshop-heading">
+        <span class="workshop-icon" data-subject="hus" aria-hidden="true">🌦️</span>
+        <div>
+          <h1>HUS-Werkstatt</h1>
+          <p class="workshop-grades">3. Klasse · Heimat- und Sachunterricht</p>
         </div>
-
-        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-          <a href="./index.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 10px; font-size: 12px; font-weight: 800; background: #fef3c7; color: #92400e; border: 1.5px solid #fde68a;" title="Zur Mathe-Werkstatt">
-            🎒 Mathe
-          </a>
-          <a href="./lesen.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 10px; font-size: 12px; font-weight: 800; background: #e0e7ff; color: #3730a3; border: 1.5px solid #c7d2fe;" title="Zur Lese-Werkstatt">
-            📖 Lesen
-          </a>
-          <a href="./musik.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 10px; font-size: 12px; font-weight: 800; background: #fce7f3; color: #9d174d; border: 1.5px solid #fbcfe8;" title="Zur Musik-Werkstatt">
-            🎵 Musik
-          </a>
-          <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 4px 10px; display: flex; align-items: center; gap: 6px;">
-            <span style="font-size: 18px;">⭐</span>
-            <span id="starCounter" class="font-num" style="font-weight: 800; color: #0369a1; font-size: 16px;">0</span>
-          </div>
-          <button id="soundToggleBtn" onclick="toggleAudio()" class="btn btn-secondary" style="padding: 6px 10px; font-size: 16px;" title="Ton umschalten">
-            <span id="soundIcon">🔊</span>
+        <div class="workshop-tools">
+          <div class="workshop-stars"><span>⭐</span><span id="starCounter" class="font-num">0</span></div>
+          <button type="button" class="workshop-sound" id="soundToggleBtn" onclick="toggleAudio()" aria-label="Ton ein- oder ausschalten" aria-pressed="true" title="Ton ein- oder ausschalten">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
         </div>
       </div>
+      <div class="workshop-voices" data-workshop="hus" role="group" aria-label="Einführung anhören">
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="ProfEngel: Ansage abspielen oder stoppen" data-src="./audio/hus-profengel.de.mp3" data-speaker="ProfEngel">
+          <img src="./portraets/profengel.webp" width="32" height="32" alt="">
+          <span>ProfEngel</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Eve: Ansage abspielen oder stoppen" data-src="./audio/hus-eve.de.mp3" data-speaker="Eve">
+          <img src="./portraets/eve.webp" width="32" height="32" alt="">
+          <span>Eve</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Hugo: Ansage abspielen oder stoppen" data-src="./audio/hus-hugo.de.mp3" data-speaker="Hugo">
+          <img src="./portraets/hugo.webp" width="32" height="32" alt="">
+          <span>Hugo</span>
+        </button>
+        <audio preload="none" playsinline></audio>
+        <span class="workshop-voice-status" role="status"></span>
+      </div>
+      <details class="workshop-transcript">
+        <summary>Ansagen nachlesen <small>KI-Stimmen</small></summary>
+        <p><strong>ProfEngel</strong> Willkommen in der Werkstatt für Heimat- und Sachunterricht! Hier kannst du in der dritten Klasse Wetter untersuchen, den Weg des Wassers verfolgen und Wetterrätsel lösen. Wähle oben ein Thema.</p>
+        <p><strong>Eve</strong> Öffne das Wetterstudio. Mit den Reglern änderst du Temperatur und Wind. Du kannst auch Wolken, Regen oder Nebel wählen. Lies danach den Wetterbericht unter dem Bild und vergleiche ihn mit dem, was du siehst.</p>
+        <p><strong>Hugo</strong> Stell im Wetterstudio zuerst Regen ein. Zieh dann den Temperaturregler unter null Grad. Was fällt jetzt vom Himmel? Tipp auf wolkenlos und beobachte, was mit dem Niederschlag passiert.</p>
+      </details>
+      <nav class="workshop-switch" aria-label="Lernwerkstatt wechseln">
+        <a href="./"><span class="workshop-nav-icon" data-subject="mathe" aria-hidden="true">🧮</span><span>Mathe</span></a>
+        <a href="./lesen.html"><span class="workshop-nav-icon" data-subject="lesen" aria-hidden="true">📖</span><span>Lesen</span></a>
+        <a href="./musik.html"><span class="workshop-nav-icon" data-subject="musik" aria-hidden="true">🎵</span><span>Musik</span></a>
+        <a href="./hus.html" aria-current="page"><span class="workshop-nav-icon" data-subject="hus" aria-hidden="true">🌦️</span><span>HUS</span></a>
+      </nav>
+    </header>
 
+    <section class="workshop-selector" aria-labelledby="exercisesTitle">
+      <h2 id="exercisesTitle">Übung auswählen</h2>
+      <div class="grade-bar">
+        <div class="grade-bar-heading">Klassenstufe <span class="grade-current">3. Klasse</span></div>
+        <div class="grade-pill-group" role="group" aria-label="Klassenstufe">
+          <button type="button" class="grade-pill" id="gradeBtn-1" data-grade="1" aria-pressed="false" disabled><span aria-hidden="true">🟢</span> 1. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-2" data-grade="2" aria-pressed="false" disabled><span aria-hidden="true">🟡</span> 2. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-3" data-grade="3" aria-pressed="true"><span aria-hidden="true">🟠</span> 3. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-4" data-grade="4" aria-pressed="false" disabled><span aria-hidden="true">🟣</span> 4. Klasse</button>
+        </div>
+        <p class="grade-note">Aktuell gibt es hier Übungen für die 3. Klasse.</p>
+      </div>
+      <div class="workshop-intro" id="gradeIntro">
+        <img id="gradeIllustration" src="./bilder/hus-3.webp" width="960" height="540" alt="" decoding="async">
+        <p id="gradeIntroText">Mach dein eigenes Wetter und folge dem Wasser von der Wolke bis zum See.</p>
+      </div>
       <!-- THEMEN-AUSWAHL (MULTI-TOPIC) -->
       <div class="topic-bar">
         <span style="font-size: 11.5px; font-weight: 900; color: #64748b; text-transform: uppercase;">📚 HUS-Thema:</span>
@@ -336,13 +330,10 @@
         <button id="topicBtn-strategeme" onclick="switchHusTopic('strategeme')" class="topic-pill">
           <span>🦊</span> <span>Schlaue Strategeme</span>
         </button>
-        <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; padding: 4px 10px; border: 1.5px dashed #cbd5e1; border-radius: 999px;">
-          ✨ + Weitere Themen folgen
-        </span>
       </div>
 
       <!-- NAVIGATION FÜR THEMA: WETTER -->
-      <nav id="husWetterNav" class="nav-bar">
+      <nav id="husWetterNav" class="workshop-exercises" aria-label="Wetterübungen">
         <button id="tabBtn-studio" onclick="switchHusTab('studio')" class="nav-tab active" title="Die 4 Wettererscheinungen & Wetter-Maschine">
           <span style="font-size: 16px;">🌦️</span> <span>Wetter-Studio</span>
         </button>
@@ -359,7 +350,7 @@
           <span style="font-size: 16px;">🧩</span> <span>Wetter-Rätsel</span>
         </button>
       </nav>
-    </header>
+    </section>
 
 
     <!-- ========================================================= -->
@@ -370,7 +361,7 @@
       <!-- Merksatz aus dem Heft (Seite 1) -->
       <div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <img src="./img-hus-wetter.jpg" alt="Wetter Illustration" onerror="this.style.display='none'" style="width: 78px; height: 78px; object-fit: cover; border-radius: 14px; border: 2px solid #fcd34d; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+          <img src="./img-hus-wetter.webp" alt="Wetter Illustration" onerror="this.style.display='none'" style="width: 78px; height: 78px; object-fit: cover; border-radius: 14px; border: 2px solid #fcd34d; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
           <div style="flex: 1; min-width: 200px;">
             <div style="font-size: 15px; font-weight: 900; color: #78350f;">
               ☀️ + 💨 + 🌧️ = <strong>Wetter!</strong> Die 4 Wettererscheinungen:
@@ -407,6 +398,11 @@
           <div id="weatherReportBox" style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 800; color: #0c4a6e;">
             📺 Wetterbericht: Es ist warm (22 °C), leicht bewölkt und weht ein schwacher Wind.
           </div>
+          <p id="weatherChangeNote" role="status" style="margin: 6px 0 0; color: #075985; font-size: 13px; font-weight: 700;"></p>
+          <details style="margin-top: 6px; color: #334155; font-size: 12px;">
+            <summary>Wie entscheidet das Wetterstudio?</summary>
+            <p>Das Studio nutzt nur die Temperatur am Boden. Draußen ist auch die Temperatur über uns wichtig. Darum kann es bei Frost gefrierenden Regen geben.</p>
+          </details>
         </div>
 
         <!-- Regler für die 4 Wettererscheinungen -->
@@ -487,28 +483,28 @@
         <!-- 4 Info-Karten zum Anklicken -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
           <div onclick="selectCloudType('cirrus')" id="clCard-cirrus" style="background: #eff6ff; border: 2px solid #60a5fa; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
-            <img src="./img-wolke-feder.jpg" alt="Federwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #93c5fd;">
+            <img src="./img-wolke-feder.webp" alt="Federwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #93c5fd;">
             <strong style="color: #1e40af; font-size: 14px;">🪶 Federwolken (Cirruswolken)</strong>
             <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gehören zu den <strong>höchsten Wolken</strong>. Sie bestehen aus feinen <strong>Eiskristallen</strong> und schweben wie ein Schleier am Himmel.
             </p>
           </div>
           <div onclick="selectCloudType('cumulus')" id="clCard-cumulus" style="background: #f0f9ff; border: 2px solid #38bdf8; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
-            <img src="./img-wolke-haufen.jpg" alt="Haufenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #7dd3fc;">
+            <img src="./img-wolke-haufen.webp" alt="Haufenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #7dd3fc;">
             <strong style="color: #0369a1; font-size: 14px;">🐑 Haufenwolken (Cumulus)</strong>
             <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Mittelhohe Wolken. Sie heißen auch <strong>Schönwetterwolken</strong> und verändern oft ihre Form.
             </p>
           </div>
           <div onclick="selectCloudType('altocumulus')" id="clCard-altocumulus" style="background: #f8fafc; border: 2px solid #94a3b8; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
-            <img src="./img-wolke-schaefchen.jpg" alt="Schäfchenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1;">
+            <img src="./img-wolke-schaefchen.webp" alt="Schäfchenwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1;">
             <strong style="color: #475569; font-size: 14px;">☁️ Schäfchenwolken</strong>
             <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gehören auch zu den mittelhohen Wolken, bestehen aus Eiskristallen und Regentropfen. Sie kündigen oft <strong>schlechtes Wetter</strong> an.
             </p>
           </div>
           <div onclick="selectCloudType('cumulonimbus')" id="clCard-cumulonimbus" style="background: #f1f5f9; border: 2px solid #475569; border-radius: 16px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;">
-            <img src="./img-wolke-gewitter.jpg" alt="Gewitterwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #64748b;">
+            <img src="./img-wolke-gewitter.webp" alt="Gewitterwolken" onerror="this.style.display='none'" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid #64748b;">
             <strong style="color: #1e293b; font-size: 14px;">⛈️ Gewitterwolken</strong>
             <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">
               Gewaltige, tiefe Wolken dicht über der Erde. Sie kündigen <strong>Regen, Donner, Blitz und Sturmböen</strong> an.
@@ -692,7 +688,7 @@
       <!-- Header & Erklärung -->
       <div style="background: linear-gradient(135deg, #fff7ed, #fef3c7); border: 2px solid #fdba74; border-radius: 20px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="./img-hus-strategeme.jpg" alt="Schlauer Fuchs" onerror="this.style.display='none'" style="width: 72px; height: 72px; object-fit: cover; border-radius: 16px; border: 2px solid #fb923c; box-shadow: 0 2px 8px rgba(234,88,12,0.18);">
+          <img src="./img-hus-strategeme.webp" alt="Schlauer Fuchs" onerror="this.style.display='none'" style="width: 72px; height: 72px; object-fit: cover; border-radius: 16px; border: 2px solid #fb923c; box-shadow: 0 2px 8px rgba(234,88,12,0.18);">
           <div>
             <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #9a3412;">Alle 36 Schlauen Strategeme (Schritt für Schritt!)</h2>
             <span style="font-size: 12px; color: #c2410c; font-weight: 700;">Mit Köpfchen statt nur mit Kraft – entdecke immer 1 Kapitel (6 Tricks) oder übe einzeln auf der Lernkarte!</span>
@@ -747,29 +743,6 @@
   <!-- ========================================================= -->
   <script>
     // =========================================================
-    // INLINE SERVICE WORKER
-    // =========================================================
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'hus-wetter-offline-v4';
-        const ASSETS = ['./', './hus.html', './manifest-hus.json', './img-hus-wetter.jpg', './img-hus-strategeme.jpg', './img-wolke-feder.jpg', './img-wolke-haufen.jpg', './img-wolke-schaefchen.jpg', './img-wolke-gewitter.jpg', './index.html', './lesen.html', './musik.html'];
-        self.addEventListener('install', e => {
-          e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', e => {
-          e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => clients.claim()));
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(fetch(e.request).catch(() => caches.match(e.request).then(c => c || caches.match('./hus.html'))));
-        });
-      `;
-      try {
-        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
-      } catch (e) {}
-    }
-
-    // =========================================================
     // AUDIO & KONFETTI
     // =========================================================
     let audioCtx = null;
@@ -784,6 +757,7 @@
     function toggleAudio() {
       isSoundOn = !isSoundOn;
       document.getElementById('soundIcon').textContent = isSoundOn ? '🔊' : '🔇';
+      document.getElementById('soundToggleBtn').setAttribute('aria-pressed', String(isSoundOn));
     }
 
     function playTone(freq, duration = 0.12) {
@@ -910,47 +884,63 @@
     // =========================================================
     let studioCloud = 'partly';
     let studioPrecip = 'none';
+    const cloudPrecipitation = ['rain', 'snow', 'hail', 'storm'];
 
-    function setStudioCloud(c) {
-      studioCloud = c;
-      ['clear', 'partly', 'overcast'].forEach(x => {
-        document.getElementById(`wsCloud-${x}`).className = (x === c) ? 'btn btn-primary' : 'btn btn-secondary';
-      });
-      updateWeatherStudio();
+    function setStudioCloud(cloud) {
+      studioCloud = cloud;
+      let explanation = '';
+      if (cloud === 'clear' && cloudPrecipitation.includes(studioPrecip)) {
+        studioPrecip = 'none';
+        explanation = 'Wolkenlos: Im Wetterstudio endet der Niederschlag, wenn die Wolken weg sind.';
+      }
+      updateWeatherStudio(explanation);
     }
 
-    function setStudioPrecip(p) {
-      studioPrecip = p;
-      ['none', 'rain', 'snow', 'hail', 'fog', 'storm'].forEach(x => {
-        document.getElementById(`wsPrec-${x}`).className = (x === p) ? 'btn btn-primary' : 'btn btn-secondary';
-      });
-      if (p !== 'none' && studioCloud === 'clear') setStudioCloud('overcast');
-      else updateWeatherStudio();
+    function setStudioPrecip(weather) {
+      studioPrecip = weather;
+      let explanation = '';
+      if (cloudPrecipitation.includes(weather) && studioCloud === 'clear') {
+        studioCloud = 'overcast';
+        explanation = 'Dafür kommen Wolken an den Himmel.';
+      }
+      updateWeatherStudio(explanation);
     }
 
     function presetWeather(type) {
-      if (type === 'summer') {
-        document.getElementById('wsTempSlider').value = 30;
-        document.getElementById('wsWindSlider').value = 1;
-        setStudioCloud('clear');
-        setStudioPrecip('none');
-      } else if (type === 'winter') {
-        document.getElementById('wsTempSlider').value = -6;
-        document.getElementById('wsWindSlider').value = 1;
-        setStudioCloud('overcast');
-        setStudioPrecip('snow');
-      } else if (type === 'storm') {
-        document.getElementById('wsTempSlider').value = 26;
-        document.getElementById('wsWindSlider').value = 4;
-        setStudioCloud('overcast');
-        setStudioPrecip('storm');
-        playThunderSound();
-      }
+      const presets = {
+        summer: {temp: 30, wind: 1, cloud: 'clear', precip: 'none'},
+        winter: {temp: -6, wind: 1, cloud: 'overcast', precip: 'snow'},
+        storm: {temp: 26, wind: 4, cloud: 'overcast', precip: 'storm'},
+      };
+      const {temp, wind, cloud, precip} = presets[type];
+      document.getElementById('wsTempSlider').value = temp;
+      document.getElementById('wsWindSlider').value = wind;
+      studioCloud = cloud;
+      studioPrecip = precip;
+      updateWeatherStudio();
+      if (type === 'storm') playThunderSound();
     }
 
-    function updateWeatherStudio() {
-      const temp = parseInt(document.getElementById('wsTempSlider').value, 10);
-      const wind = parseInt(document.getElementById('wsWindSlider').value, 10);
+    function updateWeatherStudio(explanation = '') {
+      const temp = Number(document.getElementById('wsTempSlider').value);
+      const wind = Number(document.getElementById('wsWindSlider').value);
+      if (temp < 0 && (studioPrecip === 'rain' || studioPrecip === 'storm')) {
+        studioPrecip = 'snow';
+        explanation = 'Unter 0 °C zeigt das Wetterstudio Schneefall.';
+      } else if (temp > 0 && studioPrecip === 'snow') {
+        studioPrecip = 'rain';
+        explanation = 'Über 0 °C zeigt dieses Modell Regen. Stelle den Regler auf 0 °C oder weniger, um Schnee zu sehen.';
+      }
+
+      [['wsCloud', ['clear', 'partly', 'overcast'], studioCloud],
+       ['wsPrec', ['none', 'rain', 'snow', 'hail', 'fog', 'storm'], studioPrecip]].forEach(([prefix, options, selected]) => {
+        options.forEach(option => {
+          const button = document.getElementById(`${prefix}-${option}`);
+          button.className = option === selected ? 'btn btn-primary' : 'btn btn-secondary';
+          button.setAttribute('aria-pressed', String(option === selected));
+        });
+      });
+      document.getElementById('weatherChangeNote').textContent = explanation;
 
       let tempWord = 'warm';
       if (temp <= -5) tempWord = 'eiskalt & frostig';

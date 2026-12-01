@@ -1,0 +1,67 @@
+.kids-grade-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.kids-grade-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  gap: 18px;
+  padding: clamp(14px, 2.5vw, 22px);
+}
+.kids-grade-row + .kids-grade-row { border-top: 1px solid var(--line); }
+.kids-grade-row h3 { margin: 0; font-size: clamp(18px, 3vw, 23px); }
+.kids-grade-row p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.kids-grade-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
+  gap: 12px;
+}
+#klasse-3 + div .kids-grade-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: none;
+}
+.kids-course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px #203b3d0a;
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow .18s, border-color .18s;
+}
+.kids-course-card:hover {
+  border-color: #56817a;
+  box-shadow: 0 6px 16px #203b3d20;
+}
+.kids-course-card:focus-visible { outline: 3px solid #24666a; outline-offset: 3px; }
+.kids-course-cover { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; background: #e6eee7; }
+.kids-course-copy { display: grid; align-content: start; gap: 5px; padding: 9px 10px 12px; }
+.kids-course-copy strong { font-size: clamp(13px, 1.65vw, 16px); line-height: 1.25; }
+.kids-course-subject { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--petrol); line-height: 1.25; }
+.kids-grade-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.kids-grade-icon[data-subject="mathe"] { background: #f9e5a8; }
+.kids-grade-icon[data-subject="lesen"] { background: #e1e4ff; }
+.kids-grade-icon[data-subject="musik"] { background: #f8dbec; }
+.kids-grade-icon[data-subject="hus"] { background: #d9eef8; }
+@media (max-width: 960px) {
+  #klasse-3 + div .kids-grade-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .kids-grade-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-course-card { transition: none; }
+}

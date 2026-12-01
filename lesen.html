@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Lese-Werkstatt</title>
+  <title>Lese-Werkstatt für Klasse 1 bis 4 | ProfEngel Kids</title>
+  <meta name="description" content="Lesen üben von der 1. bis zur 4. Klasse: interaktive Lese-Werkstatt mit Übungen je Klassenstufe und eigenen Texten – kostenlos, ohne Anmeldung, ohne Werbung und ohne Tracking.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://profengel.de/kids/werkstatt/lesen.html">
+  <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ProfEngel Kids"><meta property="og:title" content="Lese-Werkstatt für Klasse 1 bis 4 | ProfEngel Kids"><meta property="og:description" content="Lesen üben von der 1. bis zur 4. Klasse: interaktive Lese-Werkstatt mit Übungen je Klassenstufe und eigenen Texten – kostenlos, ohne Anmeldung, ohne Werbung und ohne Tracking."><meta property="og:url" content="https://profengel.de/kids/werkstatt/lesen.html"><meta property="og:image" content="https://profengel.de/assets/og-kids.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
   <!-- PWA & iPad Home Screen Konfiguration -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,60 +77,6 @@
     }
 
     /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #f1f5f9;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-icon {
-      font-size: 32px;
-      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-      padding: 8px 12px;
-      border-radius: 16px;
-      border: 1.5px solid #a5b4fc;
-      box-shadow: 0 4px 8px rgba(79, 70, 229, 0.15);
-    }
-
-    .app-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #1e1b4b;
-      letter-spacing: -0.5px;
-      margin: 0;
-    }
-
-    .app-sub {
-      font-size: 13px;
-      font-weight: 700;
-      color: #64748b;
-      margin: 2px 0 0 0;
-    }
-
-    .star-pill {
-      background: #fef3c7;
-      border: 1.5px solid #fde68a;
-      color: #b45309;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 6px 14px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 5px rgba(245, 158, 11, 0.15);
-    }
-
     /* Buttons */
     .btn {
       appearance: none;
@@ -179,111 +129,10 @@
       box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
     }
 
-    /* Klassenstufen-Auswahl Leiste */
-    .grade-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #f8fafc;
-      padding: 8px 12px;
-      border-radius: 18px;
-      border: 1.5px solid #e2e8f0;
-    }
-
-    .grade-pill-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .grade-pill {
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .grade-pill.active-1 {
-      border-color: #22c55e;
-      background: #dcfce7;
-      color: #15803d;
-      box-shadow: 0 3px 8px rgba(34, 197, 94, 0.2);
-    }
-
-    .grade-pill.active-2 {
-      border-color: #f59e0b;
-      background: #fef3c7;
-      color: #b45309;
-      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.2);
-    }
-
-    .grade-pill.active-3 {
-      border-color: #ea580c;
-      background: #ffedd5;
-      color: #c2410c;
-      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.2);
-    }
-
-    .grade-pill.active-4 {
-      border-color: #8b5cf6;
-      background: #ede9fe;
-      color: #6d28d9;
-      box-shadow: 0 3px 8px rgba(139, 92, 246, 0.2);
-    }
-
-    .grade-pill.active-custom {
-      border-color: #0284c7;
-      background: #e0f2fe;
-      color: #0369a1;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.22);
-    }
-
     input, textarea, select {
       user-select: auto;
       -webkit-user-select: auto;
       font-family: inherit;
-    }
-
-    /* Hauptnavigation */
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .nav-tab {
-      flex: 1;
-      min-width: 135px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1.5px solid #e2e8f0;
-      background: #ffffff;
-      color: #64748b;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab.active {
-      border-color: #4f46e5;
-      background: #e0e7ff;
-      color: #3730a3;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18);
     }
 
     /* Content Area */
@@ -412,164 +261,186 @@
       z-index: 9999;
     }
   </style>
+  <link rel="stylesheet" href="./werkstatt.css?v=7d3d96219ac8">
+  <script defer src="./pwa.js"></script>
+  <script defer src="./stimmen.js"></script>
 </head>
-<body>
+<body class="workshop-page">
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="app-card">
+  <div class="app-card workshop-shell">
     <!-- Header -->
-    <header class="header">
-      <div class="title-row">
-        <span class="logo-icon">📖</span>
+    <header class="workshop-header">
+      <a class="workshop-brand" href="./start.html">← Alle Lernwerkstätten</a>
+      <div class="workshop-heading">
+        <span class="workshop-icon" data-subject="lesen" aria-hidden="true">📖</span>
         <div>
-          <h1 class="app-title">Lese-Werkstatt</h1>
-          <p class="app-sub">Flüssig, schnell & sinnerfassend lesen lernen</p>
+          <h1>Lese-Werkstatt</h1>
+          <p class="workshop-grades">Klasse 1–4 · Lesen üben</p>
+        </div>
+        <div class="workshop-tools">
+          <div class="workshop-stars"><span>⭐</span><span id="starCounter" class="font-num">0</span></div>
         </div>
       </div>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        <a href="./index.html" class="btn btn-secondary" style="text-decoration: none; font-size: 13px;">
-          🎒 Mathe
-        </a>
-        <a href="./musik.html" class="btn btn-secondary" style="text-decoration: none; font-size: 13px; background: #fce7f3; color: #9d174d; border: 1.5px solid #fbcfe8;">
-          🎵 Musik
-        </a>
-        <a href="./hus.html" class="btn btn-secondary" style="text-decoration: none; font-size: 13px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd;" title="Zur HUS-Werkstatt">
-          🌦️ HUS-Werkstatt
-        </a>
-        <div class="star-pill">
-          <span>⭐</span>
-          <span id="starCounter" class="font-num">0</span>
-        </div>
+      <div class="workshop-voices" data-workshop="lesen" role="group" aria-label="Einführung anhören">
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="ProfEngel: Ansage abspielen oder stoppen" data-src="./audio/lesen-profengel.de.mp3" data-speaker="ProfEngel">
+          <img src="./portraets/profengel.webp" width="32" height="32" alt="">
+          <span>ProfEngel</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Eve: Ansage abspielen oder stoppen" data-src="./audio/lesen-eve.de.mp3" data-speaker="Eve">
+          <img src="./portraets/eve.webp" width="32" height="32" alt="">
+          <span>Eve</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Hugo: Ansage abspielen oder stoppen" data-src="./audio/lesen-hugo.de.mp3" data-speaker="Hugo">
+          <img src="./portraets/hugo.webp" width="32" height="32" alt="">
+          <span>Hugo</span>
+        </button>
+        <audio preload="none" playsinline></audio>
+        <span class="workshop-voice-status" role="status"></span>
       </div>
+      <details class="workshop-transcript">
+        <summary>Ansagen nachlesen <small>KI-Stimmen</small></summary>
+        <p><strong>ProfEngel</strong> Willkommen in der Lese-Werkstatt! Wähle oben deine Klassenstufe. Danach stehen dir passende Wörter und Lesetexte zur Verfügung. Du kannst dir aussuchen, welche Übung du zuerst machen möchtest.</p>
+        <p><strong>Eve</strong> Beim Blitzlesen siehst du ein Wort nur ganz kurz. In der Silben-Werkstatt kannst du ein langes Wort in kleine Teile zerlegen. Lies die Teile einzeln und dann das ganze Wort.</p>
+        <p><strong>Hugo</strong> Probiere eins der Quatschwörter. Lies es langsam, so wie es geschrieben steht. Wenn du dich sicher fühlst, steigere das Tempo oder mach mit bei einer Lesetreppe.</p>
+      </details>
+      <nav class="workshop-switch" aria-label="Lernwerkstatt wechseln">
+        <a href="./"><span class="workshop-nav-icon" data-subject="mathe" aria-hidden="true">🧮</span><span>Mathe</span></a>
+        <a href="./lesen.html" aria-current="page"><span class="workshop-nav-icon" data-subject="lesen" aria-hidden="true">📖</span><span>Lesen</span></a>
+        <a href="./musik.html"><span class="workshop-nav-icon" data-subject="musik" aria-hidden="true">🎵</span><span>Musik</span></a>
+        <a href="./hus.html"><span class="workshop-nav-icon" data-subject="hus" aria-hidden="true">🌦️</span><span>HUS</span></a>
+      </nav>
     </header>
 
-    <!-- Klassenstufen-Leiste (Wortschatz-Auswahl) -->
-    <div class="grade-bar">
-      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-        <span style="font-size: 12px; font-weight: 900; color: #475569; text-transform: uppercase;">📚 Wortschatz:</span>
-        <span id="gradeDescBadge" style="font-size: 12px; font-weight: 800; color: #1e1b4b; background: #e2e8f0; padding: 2px 8px; border-radius: 8px;">1. Klasse</span>
-      </div>
-      <div class="grade-pill-group">
-        <button id="gradeBtn-1" onclick="setGrade(1)" class="grade-pill active-1">🟢 1. Klasse</button>
-        <button id="gradeBtn-2" onclick="setGrade(2)" class="grade-pill">🟡 2. Klasse</button>
-        <button id="gradeBtn-3" onclick="setGrade(3)" class="grade-pill">🟠 3. Klasse</button>
-        <button id="gradeBtn-4" onclick="setGrade(4)" class="grade-pill">🟣 4. Klasse</button>
-        <button id="gradeBtn-custom" onclick="setGrade('custom')" class="grade-pill">⭐ Eigene Inhalte</button>
-        <button id="customStudioToggleBtn" onclick="toggleCustomPanel()" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; border-radius: 12px; background: #0284c7; box-shadow: 0 2px 8px rgba(2,132,199,0.25);">
-          📥 Eigene Wörter / Text & KI
-        </button>
-      </div>
-    </div>
-
-    <!-- EIGENE INHALTE & KI-VORLAGE STUDIO (AUSKLAPPBAR) -->
-    <div id="customContentPanel" class="hidden" style="background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); border: 2px solid #7dd3fc; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px solid #bae6fd; padding-bottom: 10px;">
-        <div>
-          <div style="font-size: 16px; font-weight: 900; color: #0c4a6e;">📥 Eigene Lernwörter, Lesetexte & KI-Import</div>
-          <div style="font-size: 12px; color: #0369a1; font-weight: 700;">Wähle zwischen dem unkomplizierten Direkt-Modus (einfach eintippen) oder dem KI-Profi-Import!</div>
-        </div>
-        <div style="display: flex; gap: 6px; align-items: center;">
-          <button id="custTabBtn-simple" onclick="switchCustomMode('simple')" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; background: #0284c7;">✍️ Einfach-Modus (Ohne KI)</button>
-          <button id="custTabBtn-ai" onclick="switchCustomMode('ai')" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🤖 KI-Vorlage & Datei-Upload</button>
-          <button onclick="toggleCustomPanel()" class="btn btn-secondary" style="padding: 6px 10px; font-size: 12px;" title="Schließen">✖</button>
-        </div>
-      </div>
-
-      <!-- MODUS A: UNKOMPLIZIERTER EINFACH-MODUS (OHNE KI) -->
-      <div id="custSec-simple" style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #0c4a6e; font-weight: 700; line-height: 1.45;">
-          💡 <strong>So unkompliziert geht's:</strong> Tippe oder kopiere einfach deine aktuellen Lernwörter und/oder einen Lesetext hier hinein. Die App erzeugt daraus <strong>automatisch</strong> die Silbenbögen, Blitzlese-Wörter, Quatschwörter, Lesetreppen (immer hinten ergänzt) und das Lese-Karaoke!
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <label style="font-size: 12px; font-weight: 800; color: #1e293b;">🏷️ Name des Lernpakets / Themas:</label>
-          <input type="text" id="customSimpleTitle" value="Meine Lernwörter & Text" placeholder="z.B. Lernwörter Woche 4: Feuerwehr" style="padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 700;">
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
-          <div style="display: flex; flex-direction: column; gap: 4px;">
-            <label style="font-size: 12px; font-weight: 800; color: #1e293b;">🔤 Eigene Wörter (Komma oder neue Zeile):</label>
-            <span style="font-size: 11px; color: #64748b;">Tipp: Einfach normal schreiben (z.B. <code>Feuerwehr</code>) oder mit Bindestrich für exakte Silben (<code>Feu-er-wehr</code>).</span>
-            <textarea id="customSimpleWords" rows="5" placeholder="Feu-er-wehr, Ret-tungs-wa-gen, Schlauch, Hel-fer, Blaulicht, Wasser, löschen" style="padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; line-height: 1.4; resize: vertical;"></textarea>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 4px;">
-            <label style="font-size: 12px; font-weight: 800; color: #1e293b;">📖 Eigener Lesetext / Geschichte (für Karaoke & Treppen):</label>
-            <span style="font-size: 11px; color: #64748b;">Tipp: Kopiere einfach einen Text hinein. Sätze werden automatisch auch zu Lesetreppen!</span>
-            <textarea id="customSimpleStory" rows="5" placeholder="Die rote Feuerwehr fährt schnell durch die Stadt. Auf dem Dach blinkt das helle Blaulicht. Die mutigen Helfer rollen den langen Schlauch aus und löschen das Feuer." style="padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; line-height: 1.4; resize: vertical;"></textarea>
-          </div>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <button onclick="saveSimpleCustomContent()" class="btn btn-success" style="padding: 10px 18px; font-size: 14px;">
-            🚀 Sofort übernehmen & Üben starten!
+    <section class="workshop-selector" aria-labelledby="exercisesTitle">
+      <h2 id="exercisesTitle">Übung auswählen</h2>
+      <div class="grade-bar">
+        <div class="grade-bar-heading">Klassenstufe <span class="grade-current" id="gradeDescBadge" aria-live="polite">1. Klasse</span></div>
+        <div class="grade-pill-group" role="group" aria-label="Klassenstufe">
+          <button type="button" class="grade-pill" id="gradeBtn-1" data-grade="1" aria-pressed="true" onclick="setGrade(1)"><span aria-hidden="true">🟢</span> 1. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-2" data-grade="2" aria-pressed="false" onclick="setGrade(2)"><span aria-hidden="true">🟡</span> 2. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-3" data-grade="3" aria-pressed="false" onclick="setGrade(3)"><span aria-hidden="true">🟠</span> 3. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-4" data-grade="4" aria-pressed="false" onclick="setGrade(4)"><span aria-hidden="true">🟣</span> 4. Klasse</button>
+          <button type="button" id="gradeBtn-custom" aria-pressed="false" onclick="setGrade('custom')" class="grade-pill">⭐ Eigene Inhalte</button>
+          <button id="customStudioToggleBtn" onclick="toggleCustomPanel()" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; border-radius: 12px; background: #0284c7; box-shadow: 0 2px 8px rgba(2,132,199,0.25);">
+            📥 Eigene Wörter / Text & KI
           </button>
-          <span id="customSimpleFeedback" style="font-size: 12.5px; font-weight: 800; color: #047857;"></span>
         </div>
       </div>
-
-      <!-- MODUS B: KI-VORLAGE & DATEI-UPLOAD (PROFI-MODUS) -->
-      <div id="custSec-ai" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="background: #f5f3ff; border: 1.5px solid #ddd6fe; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <div>
-              <div style="font-size: 13px; font-weight: 900; color: #4c1d95;">1. Schritt: KI-Prompt-Vorlage kopieren</div>
-              <div style="font-size: 11.5px; color: #5b21b6;">Kopiere diese Vorlage, füge sie in ChatGPT, Claude oder Gemini ein und nenne dein Thema (oder lade ein Buchfoto hoch).</div>
-            </div>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button onclick="copyAIPromptTemplate()" class="btn btn-primary" style="padding: 7px 14px; font-size: 12px; background: #6d28d9;">
-                📋 KI-Vorlage kopieren
-              </button>
-              <button onclick="toggleAIPromptPreview()" class="btn btn-secondary" style="padding: 7px 10px; font-size: 12px;">
-                👁️ Vorlage zeigen
-              </button>
-            </div>
+      <div class="workshop-intro" id="gradeIntro">
+        <img id="gradeIllustration" src="./bilder/lesen-1.webp" width="960" height="540" alt="" decoding="async">
+        <p id="gradeIntroText">Höre die Silben und entdecke erste Wörter.</p>
+      </div>
+      <!-- EIGENE INHALTE & KI-VORLAGE STUDIO (AUSKLAPPBAR) -->
+      <div id="customContentPanel" class="hidden" style="background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); border: 2px solid #7dd3fc; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px solid #bae6fd; padding-bottom: 10px;">
+          <div>
+            <div style="font-size: 16px; font-weight: 900; color: #0c4a6e;">📥 Eigene Lernwörter, Lesetexte & KI-Import</div>
+            <div style="font-size: 12px; color: #0369a1; font-weight: 700;">Wähle zwischen dem unkomplizierten Direkt-Modus (einfach eintippen) oder dem KI-Profi-Import!</div>
           </div>
-          <span id="aiCopyFeedback" style="font-size: 12px; font-weight: 800; color: #047857;"></span>
-          <textarea id="aiPromptTemplateBox" readonly class="hidden" rows="7" style="width: 100%; font-family: ui-monospace, monospace; font-size: 11px; padding: 8px; border-radius: 10px; border: 1px solid #c4b5fd; background: #ffffff; color: #334155;"></textarea>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button id="custTabBtn-simple" onclick="switchCustomMode('simple')" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; background: #0284c7;">✍️ Einfach-Modus (Ohne KI)</button>
+            <button id="custTabBtn-ai" onclick="switchCustomMode('ai')" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">🤖 KI-Vorlage & Datei-Upload</button>
+            <button onclick="toggleCustomPanel()" class="btn btn-secondary" style="padding: 6px 10px; font-size: 12px;" title="Schließen">✖</button>
+          </div>
         </div>
 
-        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
-          <div style="font-size: 13px; font-weight: 900; color: #1e293b;">2. Schritt: KI-Ergebnis einfügen oder JSON-Datei hochladen</div>
+        <!-- MODUS A: UNKOMPLIZIERTER EINFACH-MODUS (OHNE KI) -->
+        <div id="custSec-simple" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #0c4a6e; font-weight: 700; line-height: 1.45;">
+            💡 <strong>So unkompliziert geht's:</strong> Tippe oder kopiere einfach deine aktuellen Lernwörter und/oder einen Lesetext hier hinein. Die App erzeugt daraus <strong>automatisch</strong> die Silbenbögen, Blitzlese-Wörter, Quatschwörter, Lesetreppen (immer hinten ergänzt) und das Lese-Karaoke!
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 12px; font-weight: 800; color: #1e293b;">🏷️ Name des Lernpakets / Themas:</label>
+            <input type="text" id="customSimpleTitle" value="Meine Lernwörter & Text" placeholder="z.B. Lernwörter Woche 4: Feuerwehr" style="padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 700;">
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <label style="font-size: 12px; font-weight: 800; color: #1e293b;">🔤 Eigene Wörter (Komma oder neue Zeile):</label>
+              <span style="font-size: 11px; color: #64748b;">Tipp: Einfach normal schreiben (z.B. <code>Feuerwehr</code>) oder mit Bindestrich für exakte Silben (<code>Feu-er-wehr</code>).</span>
+              <textarea id="customSimpleWords" rows="5" placeholder="Feu-er-wehr, Ret-tungs-wa-gen, Schlauch, Hel-fer, Blaulicht, Wasser, löschen" style="padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; line-height: 1.4; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <label style="font-size: 12px; font-weight: 800; color: #1e293b;">📖 Eigener Lesetext / Geschichte (für Karaoke & Treppen):</label>
+              <span style="font-size: 11px; color: #64748b;">Tipp: Kopiere einfach einen Text hinein. Sätze werden automatisch auch zu Lesetreppen!</span>
+              <textarea id="customSimpleStory" rows="5" placeholder="Die rote Feuerwehr fährt schnell durch die Stadt. Auf dem Dach blinkt das helle Blaulicht. Die mutigen Helfer rollen den langen Schlauch aus und löschen das Feuer." style="padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; line-height: 1.4; resize: vertical;"></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <button onclick="saveSimpleCustomContent()" class="btn btn-success" style="padding: 10px 18px; font-size: 14px;">
+              🚀 Sofort übernehmen & Üben starten!
+            </button>
+            <span id="customSimpleFeedback" style="font-size: 12.5px; font-weight: 800; color: #047857;"></span>
+          </div>
+        </div>
+
+        <!-- MODUS B: KI-VORLAGE & DATEI-UPLOAD (PROFI-MODUS) -->
+        <div id="custSec-ai" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="background: #f5f3ff; border: 1.5px solid #ddd6fe; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 900; color: #4c1d95;">1. Schritt: KI-Prompt-Vorlage kopieren</div>
+                <div style="font-size: 11.5px; color: #5b21b6;">Kopiere diese Vorlage, füge sie in ChatGPT, Claude oder Gemini ein und nenne dein Thema (oder lade ein Buchfoto hoch).</div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button onclick="copyAIPromptTemplate()" class="btn btn-primary" style="padding: 7px 14px; font-size: 12px; background: #6d28d9;">
+                  📋 KI-Vorlage kopieren
+                </button>
+                <button onclick="toggleAIPromptPreview()" class="btn btn-secondary" style="padding: 7px 10px; font-size: 12px;">
+                  👁️ Vorlage zeigen
+                </button>
+              </div>
+            </div>
+            <span id="aiCopyFeedback" style="font-size: 12px; font-weight: 800; color: #047857;"></span>
+            <textarea id="aiPromptTemplateBox" readonly class="hidden" rows="7" style="width: 100%; font-family: ui-monospace, monospace; font-size: 11px; padding: 8px; border-radius: 10px; border: 1px solid #c4b5fd; background: #ffffff; color: #334155;"></textarea>
+          </div>
+
+          <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-size: 13px; font-weight: 900; color: #1e293b;">2. Schritt: KI-Ergebnis einfügen oder JSON-Datei hochladen</div>
           
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #f8fafc; padding: 8px 12px; border-radius: 10px; border: 1px dashed #94a3b8;">
-            <span style="font-size: 12px; font-weight: 800; color: #334155;">📂 Datei hochladen (.json / .txt):</span>
-            <input type="file" id="customJsonFileInput" accept=".json,.txt" onchange="handleCustomFileUpload(event)" style="font-size: 12px;">
-            <button onclick="exportCustomJson()" class="btn btn-secondary" style="padding: 5px 10px; font-size: 11.5px; margin-left: auto;">
-              💾 Aktuelles Paket als Datei speichern
-            </button>
-          </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #f8fafc; padding: 8px 12px; border-radius: 10px; border: 1px dashed #94a3b8;">
+              <span style="font-size: 12px; font-weight: 800; color: #334155;">📂 Datei hochladen (.json / .txt):</span>
+              <input type="file" id="customJsonFileInput" accept=".json,.txt" onchange="handleCustomFileUpload(event)" style="font-size: 12px;">
+              <button onclick="exportCustomJson()" class="btn btn-secondary" style="padding: 5px 10px; font-size: 11.5px; margin-left: auto;">
+                💾 Aktuelles Paket als Datei speichern
+              </button>
+            </div>
 
-          <textarea id="customAIPasteBox" rows="5" placeholder="Oder füge den JSON-Block, den dir die KI erstellt hat, direkt hier ein..." style="width: 100%; font-family: ui-monospace, monospace; font-size: 12px; padding: 10px; border-radius: 10px; border: 1.5px solid #cbd5e1;"></textarea>
+            <textarea id="customAIPasteBox" rows="5" placeholder="Oder füge den JSON-Block, den dir die KI erstellt hat, direkt hier ein..." style="width: 100%; font-family: ui-monospace, monospace; font-size: 12px; padding: 10px; border-radius: 10px; border: 1.5px solid #cbd5e1;"></textarea>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <button onclick="importAIJsonContent()" class="btn btn-success" style="padding: 9px 16px; font-size: 13px;">
-              📥 KI-Paket prüfen & übernehmen
-            </button>
-            <span id="customAIFeedback" style="font-size: 12.5px; font-weight: 800; color: #047857;"></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <button onclick="importAIJsonContent()" class="btn btn-success" style="padding: 9px 16px; font-size: 13px;">
+                📥 KI-Paket prüfen & übernehmen
+              </button>
+              <span id="customAIFeedback" style="font-size: 12.5px; font-weight: 800; color: #047857;"></span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs">
-      <button id="tab-flash" onclick="switchTab('flash')" class="nav-tab active">
-        <span>⚡</span> Blitzlesen
-      </button>
-      <button id="tab-syllables" onclick="switchTab('syllables')" class="nav-tab">
-        <span>🔴🔵</span> Silben-Werkstatt
-      </button>
-      <button id="tab-nonsense" onclick="switchTab('nonsense')" class="nav-tab">
-        <span>🔍</span> Quatschwort-Check
-      </button>
-      <button id="tab-pyramid" onclick="switchTab('pyramid')" class="nav-tab">
-        <span>🪜</span> Lesetreppen
-      </button>
-      <button id="tab-karaoke" onclick="switchTab('karaoke')" class="nav-tab">
-        <span>📖</span> Lese-Karaoke
-      </button>
-    </nav>
+      <!-- Navigation Tabs -->
+      <nav class="workshop-exercises" aria-label="Leseübungen">
+        <button id="tab-flash" onclick="switchTab('flash')" class="nav-tab active">
+          <span>⚡</span> Blitzlesen
+        </button>
+        <button id="tab-syllables" onclick="switchTab('syllables')" class="nav-tab">
+          <span>🔴🔵</span> Silben-Werkstatt
+        </button>
+        <button id="tab-nonsense" onclick="switchTab('nonsense')" class="nav-tab">
+          <span>🔍</span> Quatschwort-Check
+        </button>
+        <button id="tab-pyramid" onclick="switchTab('pyramid')" class="nav-tab">
+          <span>🪜</span> Lesetreppen
+        </button>
+        <button id="tab-karaoke" onclick="switchTab('karaoke')" class="nav-tab">
+          <span>📖</span> Lese-Karaoke
+        </button>
+      </nav>
+    </section>
 
     <!-- MODUL 1: BLITZLESEN -->
     <div id="sec-flash" class="content-box">
@@ -725,42 +596,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // INLINE SERVICE WORKER (100% OFFLINE)
-    // =========================================================
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'lesewerkstatt-offline-v4';
-        const ASSETS = [
-          './',
-          './index.html',
-          './lesen.html',
-          './musik.html',
-          './manifest.json',
-          './manifest-lese.json',
-          './manifest-musik.json',
-          './apple-touch-icon-lese.png',
-          './favicon-lese-32x32.png',
-          './icon-lese-192.png',
-          './icon-lese-512.png'
-        ];
-        self.addEventListener('install', e => {
-          e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', e => {
-          e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => clients.claim()));
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(fetch(e.request).catch(() => caches.match(e.request).then(c => c || caches.match('./lesen.html'))));
-        });
-      `;
-      try {
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-      } catch (err) {}
-    }
-
     // =========================================================
     // AUDIO SYNTHESIZER
     // =========================================================
@@ -1178,13 +1013,20 @@
       currentGrade = g;
       [1, 2, 3, 4, 'custom'].forEach(x => {
         const btn = document.getElementById(`gradeBtn-${x}`);
-        if (btn) btn.className = (x === g) ? `grade-pill active-${x}` : 'grade-pill';
+        if (btn) btn.setAttribute('aria-pressed', String(x === g));
       });
       const desc = document.getElementById('gradeDescBadge');
       if (desc) {
         desc.textContent = (g === 'custom') ? (WORDS_DB.custom.label || '⭐ Eigene Inhalte') : `${g}. Klasse`;
       }
       
+      const intro = document.getElementById('gradeIntro');
+      intro.classList.toggle('hidden', g === 'custom');
+      if (g !== 'custom') {
+        document.getElementById('gradeIllustration').src = `./bilder/lesen-${g}.webp`;
+        document.getElementById('gradeIntroText').textContent = ['Höre die Silben und entdecke erste Wörter.', 'Übe häufige Wörter und entdecke doppelte Mitlaute.', 'Zerlege lange Wörter und lies kurze Texte.', 'Lies anspruchsvollere Wörter und trainiere deinen Lesefluss.'][g - 1];
+      }
+
       playTone(550, 'sine', 0.06);
 
       // Aktualisiere alle Module für die neue Klasse
@@ -2196,7 +2038,8 @@ Antworte NUR mit diesem validen JSON-Block:
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedCustomDB();
-      setGrade(1);
+      const grade = new URLSearchParams(window.location.search).get('klasse');
+      setGrade(/^[1-4]$/.test(grade) ? Number(grade) : 1);
     });
   </script>
 </body>

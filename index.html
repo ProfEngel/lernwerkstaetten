@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Mathe- & Lern-Werkstatt</title>
+  <title>Mathe-Werkstatt für Klasse 1 bis 3: Uhrzeit, Geld &amp; Rechnen | ProfEngel Kids</title>
+  <meta name="description" content="Plus und minus bis 20, 100 und 1000 üben, Uhr lesen und mit Geld rechnen: interaktive Mathe-Werkstatt für die 1. bis 3. Klasse – kostenlos, ohne Anmeldung, ohne Werbung und ohne Tracking.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://profengel.de/kids/werkstatt/">
+  <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ProfEngel Kids"><meta property="og:title" content="Mathe-Werkstatt für Klasse 1 bis 3: Uhrzeit, Geld &amp; Rechnen | ProfEngel Kids"><meta property="og:description" content="Plus und minus bis 20, 100 und 1000 üben, Uhr lesen und mit Geld rechnen: interaktive Mathe-Werkstatt für die 1. bis 3. Klasse – kostenlos, ohne Anmeldung, ohne Werbung und ohne Tracking."><meta property="og:url" content="https://profengel.de/kids/werkstatt/"><meta property="og:image" content="https://profengel.de/assets/og-kids.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
   <!-- PWA & iPad Home Screen Konfiguration -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,27 +82,78 @@
     }
 
     /* Navigation */
-    .nav-bar {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
+    .twenty-title {
+      margin: 0;
+      font-size: 20px;
+      color: #78350f;
     }
-    @media (max-width: 680px) {
-      .nav-bar {
-        grid-template-columns: repeat(6, 1fr);
-        gap: 6px;
-      }
-      #tabBtn-clock { grid-column: span 3; }
-      #tabBtn-money { grid-column: span 3; }
-      #tabBtn-plusminus { grid-column: span 3; }
-      #tabBtn-thousand { grid-column: span 3; }
-      #tabBtn-multidiv { grid-column: span 3; }
-      #tabBtn-wordproblems { grid-column: span 3; }
-      .nav-tab {
-        padding: 6px 3px !important;
-        font-size: 12px !important;
-        border-radius: 14px !important;
-      }
+
+    .twenty-form {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .twenty-equation {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    #twentyAnswer {
+      width: 72px;
+      min-height: 44px;
+      text-align: center;
+      border: 2px solid #92400e;
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    #twentyFeedback {
+      margin: 0;
+      min-height: 1.5em;
+      font-weight: 700;
+    }
+
+    .twenty-assist summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .twenty-dots {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 320px;
+      margin-top: 10px;
+    }
+
+    .twenty-dot {
+      aspect-ratio: 1;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+    }
+
+    .twenty-dot:nth-child(5n + 6) {
+      margin-left: 2px;
+    }
+
+    .twenty-dot[data-state="first"] {
+      background: #92400e;
+      border-color: #92400e;
+    }
+
+    .twenty-dot[data-state="added"] {
+      background: #fde68a;
+      border-color: #92400e;
+    }
+
+    .twenty-dot[data-state="removed"] {
+      background: linear-gradient(135deg, transparent 44%, #92400e 44%, #92400e 56%, transparent 56%);
+      border-color: #92400e;
     }
 
     /* Säckchen & Murmeln */
@@ -603,29 +658,6 @@
       margin-top: 6px;
     }
 
-    .nav-tab {
-      background: #f1f5f9;
-      border: 2px solid transparent;
-      color: #475569;
-      padding: 10px 6px;
-      border-radius: 18px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab.active {
-      background: #f59e0b;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-      border-color: #d97706;
-    }
-
     .btn {
       border: none;
       border-radius: 14px;
@@ -821,8 +853,11 @@
 
     .hidden { display: none !important; }
   </style>
+  <link rel="stylesheet" href="./werkstatt.css?v=7d3d96219ac8">
+  <script defer src="./pwa.js"></script>
+  <script defer src="./stimmen.js"></script>
 </head>
-<body>
+<body class="workshop-page">
 
   <canvas id="confettiCanvas"></canvas>
 
@@ -872,81 +907,107 @@
     </defs>
   </svg>
 
-  <div class="app-shell">
+  <div class="app-shell workshop-shell">
     
     <!-- HEADER -->
-    <header class="card" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 10px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #fef3c7; padding-bottom: 8px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 44px; height: 44px; border-radius: 14px; background: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 3px 8px rgba(245, 158, 11, 0.4);">
-            🎒
-          </div>
-          <div>
-            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #78350f; line-height: 1.1;">Mathe- & Lern-Werkstatt</h1>
-            <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">iPad & Offline bereit • Uhr • Geld • Rechnen</span>
-          </div>
+    <header class="workshop-header">
+      <a class="workshop-brand" href="./start.html">← Alle Lernwerkstätten</a>
+      <div class="workshop-heading">
+        <span class="workshop-icon" data-subject="mathe" aria-hidden="true">🧮</span>
+        <div>
+          <h1>Mathe-Werkstatt</h1>
+          <p class="workshop-grades">Klasse 1–3 · Rechnen, Uhrzeit und Geld</p>
         </div>
-
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <a href="./lesen.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #e0e7ff; color: #3730a3; border: 1.5px solid #c7d2fe;" title="Zur Lese-Werkstatt">
-            📖 Lese-Werkstatt
-          </a>
-          <a href="./musik.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #fce7f3; color: #9d174d; border: 1.5px solid #fbcfe8;" title="Zur Musik-Werkstatt">
-            🎵 Musik-Werkstatt
-          </a>
-          <a href="./hus.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd;" title="Zur HUS-Werkstatt">
-            🌦️ HUS-Werkstatt
-          </a>
-          <div style="background: #fef3c7; border: 1.5px solid #fcd34d; border-radius: 14px; padding: 4px 10px; display: flex; align-items: center; gap: 6px;">
-            <span style="font-size: 18px;">⭐</span>
-            <span id="starCounter" class="font-num" style="font-weight: 800; color: #92400e; font-size: 16px;">0</span>
-          </div>
-          <button id="soundToggleBtn" onclick="toggleAudio()" class="btn btn-secondary" style="padding: 6px 10px; font-size: 16px;" title="Ton umschalten">
-            <span id="soundIcon">🔊</span>
+        <div class="workshop-tools">
+          <div class="workshop-stars"><span>⭐</span><span id="starCounter" class="font-num">0</span></div>
+          <button type="button" class="workshop-sound" id="soundToggleBtn" onclick="toggleAudio()" aria-label="Ton ein- oder ausschalten" aria-pressed="true" title="Ton ein- oder ausschalten">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
         </div>
       </div>
-
-      <!-- NAVIGATION -->
-      <nav class="nav-bar">
-        <button id="tabBtn-clock" onclick="switchModule('clock')" class="nav-tab active" title="Lern-Uhr">
-          <span style="font-size: 16px;">🕰️</span> <span>Lern-Uhr</span>
+      <div class="workshop-voices" data-workshop="mathe" role="group" aria-label="Einführung anhören">
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="ProfEngel: Ansage abspielen oder stoppen" data-src="./audio/mathe-profengel.de.mp3" data-speaker="ProfEngel">
+          <img src="./portraets/profengel.webp" width="32" height="32" alt="">
+          <span>ProfEngel</span>
         </button>
-        <button id="tabBtn-money" onclick="switchModule('money')" class="nav-tab" title="Euro & Cent">
-          <span style="font-size: 16px;">💶</span> <span>Euro & Cent</span>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Eve: Ansage abspielen oder stoppen" data-src="./audio/mathe-eve.de.mp3" data-speaker="Eve">
+          <img src="./portraets/eve.webp" width="32" height="32" alt="">
+          <span>Eve</span>
         </button>
-        <button id="tabBtn-plusminus" onclick="switchModule('plusminus')" class="nav-tab" title="Plus & Minus bis 100">
-          <span style="font-size: 15px;">➕➖</span>
-          <span style="display: flex; flex-direction: column; align-items: center; line-height: 1.15;">
-            <span>Plus & Minus</span>
-            <span style="font-size: 10px; font-weight: 800; opacity: 0.9;">bis 100</span>
-          </span>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Hugo: Ansage abspielen oder stoppen" data-src="./audio/mathe-hugo.de.mp3" data-speaker="Hugo">
+          <img src="./portraets/hugo.webp" width="32" height="32" alt="">
+          <span>Hugo</span>
         </button>
-        <button id="tabBtn-thousand" onclick="switchModule('thousand')" class="nav-tab" title="Plus & Minus bis 1000">
-          <span style="font-size: 15px;">➕➖</span>
-          <span style="display: flex; flex-direction: column; align-items: center; line-height: 1.15;">
-            <span>Plus & Minus</span>
-            <span style="font-size: 10px; font-weight: 800; opacity: 0.9;">bis 1000</span>
-          </span>
-        </button>
-        <button id="tabBtn-multidiv" onclick="switchModule('multidiv')" class="nav-tab" title="Mal & Geteilt">
-          <span style="font-size: 16px;">✖➗</span> <span>Mal & Geteilt</span>
-        </button>
-        <button id="tabBtn-wordproblems" onclick="switchModule('wordproblems')" class="nav-tab" title="Sachaufgaben Klasse 3">
-          <span style="font-size: 16px;">💡📝</span>
-          <span style="display: flex; flex-direction: column; align-items: center; line-height: 1.15;">
-            <span>Sachaufgaben</span>
-            <span style="font-size: 10px; font-weight: 800; opacity: 0.9;">Klasse 3</span>
-          </span>
-        </button>
+        <audio preload="none" playsinline></audio>
+        <span class="workshop-voice-status" role="status"></span>
+      </div>
+      <details class="workshop-transcript">
+        <summary>Ansagen nachlesen <small>KI-Stimmen</small></summary>
+        <p><strong>ProfEngel</strong> Willkommen in der Mathe-Werkstatt! Oben wählst du deine Klasse. Dann siehst du die Aufgaben, die dazugehören. Tippe auf ein Thema, das du heute ausprobieren möchtest.</p>
+        <p><strong>Eve</strong> Die Zahlen werden von Klasse zu Klasse größer. In Klasse eins rechnest du bis zwanzig, in Klasse zwei bis hundert und in Klasse drei bis tausend. Schau, welche Zählhilfe zu deiner Aufgabe passt.</p>
+        <p><strong>Hugo</strong> Such dir eine Rechnung aus und probier deinen eigenen Rechenweg. Mit den Punkten oder dem Zahlenstrahl kannst du sehen, was sich verändert. Gib dein Ergebnis ein und schau nach, ob es stimmt.</p>
+      </details>
+      <nav class="workshop-switch" aria-label="Lernwerkstatt wechseln">
+        <a href="./" aria-current="page"><span class="workshop-nav-icon" data-subject="mathe" aria-hidden="true">🧮</span><span>Mathe</span></a>
+        <a href="./lesen.html"><span class="workshop-nav-icon" data-subject="lesen" aria-hidden="true">📖</span><span>Lesen</span></a>
+        <a href="./musik.html"><span class="workshop-nav-icon" data-subject="musik" aria-hidden="true">🎵</span><span>Musik</span></a>
+        <a href="./hus.html"><span class="workshop-nav-icon" data-subject="hus" aria-hidden="true">🌦️</span><span>HUS</span></a>
       </nav>
     </header>
+
+    <section class="workshop-selector" aria-labelledby="exercisesTitle">
+      <h2 id="exercisesTitle">Übung auswählen</h2>
+      <div class="grade-bar">
+        <div class="grade-bar-heading">Klassenstufe <span class="grade-current" id="gradeDescBadge" aria-live="polite">1. Klasse</span></div>
+        <div class="grade-pill-group" role="group" aria-label="Klassenstufe">
+          <button type="button" class="grade-pill" id="gradeBtn-1" data-grade="1" aria-pressed="true" onclick="setGrade(1)"><span aria-hidden="true">🟢</span> 1. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-2" data-grade="2" aria-pressed="false" onclick="setGrade(2)"><span aria-hidden="true">🟡</span> 2. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-3" data-grade="3" aria-pressed="false" onclick="setGrade(3)"><span aria-hidden="true">🟠</span> 3. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-4" data-grade="4" aria-pressed="false" disabled><span aria-hidden="true">🟣</span> 4. Klasse</button>
+        </div>
+        <p class="grade-note">Für die 4. Klasse gibt es hier noch keine eigenen Matheübungen.</p>
+      </div>
+      <div class="workshop-intro" id="gradeIntro">
+        <img id="gradeIllustration" src="./bilder/mathe-1.webp" width="960" height="540" alt="" decoding="async">
+        <p id="gradeIntroText">Zähle, ergänze und rechne bis 20.</p>
+      </div>
+      <nav class="workshop-exercises" aria-label="Matheübungen nach Klassenstufe">
+        <button id="tabBtn-twenty" onclick="switchModule('twenty')" class="nav-tab active" data-grade="1" aria-controls="mod-twenty" aria-pressed="true">
+          <span aria-hidden="true">➕➖</span>
+          <span>Plus &amp; Minus bis 20</span>
+        </button>
+        <button id="tabBtn-plusminus" onclick="switchModule('plusminus')" class="nav-tab" data-grade="2" hidden aria-controls="mod-plusminus" aria-pressed="false">
+          <span aria-hidden="true">➕➖</span>
+          <span>Plus &amp; Minus bis 100</span>
+        </button>
+        <button id="tabBtn-thousand" onclick="switchModule('thousand')" class="nav-tab" data-grade="3" hidden aria-controls="mod-thousand" aria-pressed="false">
+          <span aria-hidden="true">➕➖</span>
+          <span>Plus &amp; Minus bis 1000</span>
+        </button>
+        <button id="tabBtn-clock" onclick="switchModule('clock')" class="nav-tab" data-grade="2" hidden aria-controls="mod-clock" aria-pressed="false">
+          <span aria-hidden="true">🕰️</span>
+          <span>Lern-Uhr</span>
+        </button>
+        <button id="tabBtn-money" onclick="switchModule('money')" class="nav-tab" data-grade="2" hidden aria-controls="mod-money" aria-pressed="false">
+          <span aria-hidden="true">💶</span>
+          <span>Euro &amp; Cent</span>
+        </button>
+        <button id="tabBtn-multidiv" onclick="switchModule('multidiv')" class="nav-tab" data-grade="3" hidden aria-controls="mod-multidiv" aria-pressed="false">
+          <span aria-hidden="true">✖➗</span>
+          <span>Mal &amp; Geteilt</span>
+        </button>
+        <button id="tabBtn-wordproblems" onclick="switchModule('wordproblems')" class="nav-tab" data-grade="3" hidden aria-controls="mod-wordproblems" aria-pressed="false">
+          <span aria-hidden="true">💡</span>
+          <span>Sachaufgaben</span>
+        </button>
+      </nav>
+    </section>
 
 
     <!-- ========================================================= -->
     <!-- MODUL 1: LERN-UHR MIT UMGANGSSPRACHE & SEKTOREN -->
     <!-- ========================================================= -->
-    <main id="mod-clock" class="card" style="display: flex; flex-direction: column; gap: 14px;">
+    <main id="mod-clock" class="card hidden" style="display: flex; flex-direction: column; gap: 14px;">
       <!-- Modus-Umschaltung Uhr -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 8px;">
         <div style="display: flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 14px;">
@@ -1240,6 +1301,24 @@
       </div>
     </main>
 
+
+    <main id="mod-twenty" class="card" style="display: flex; flex-direction: column; gap: 14px;" aria-labelledby="twentyTitle">
+      <h2 class="twenty-title" id="twentyTitle">Plus &amp; Minus bis 20 · 1. Klasse</h2>
+      <form class="twenty-form" id="twentyForm">
+        <label class="twenty-equation" for="twentyAnswer">
+          <span id="twentyQuestion"></span>
+        </label>
+        <input id="twentyAnswer" type="number" inputmode="numeric" min="0" max="20" required>
+        <button class="btn btn-primary" type="submit">Prüfen</button>
+        <button class="btn btn-secondary" id="twentyNext" type="button">Nächste Aufgabe</button>
+      </form>
+      <p id="twentyFeedback" role="status"></p>
+      <details class="twenty-assist">
+        <summary>Zählhilfe anzeigen</summary>
+        <div class="twenty-dots" id="twentyDots" aria-hidden="true"></div>
+        <p id="twentyHint"></p>
+      </details>
+    </main>
 
     <!-- ========================================================= -->
     <!-- MODUL 3: PLUS & MINUS (MIT ZEHNERÜBERGANG) -->
@@ -1704,62 +1783,6 @@
 
   <script>
     // =========================================================
-    // INLINE SERVICE WORKER (100% OFFLINE AUF IPAD)
-    // =========================================================
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'lernwerkstatt-offline-v17';
-        const ASSETS = [
-          './',
-          './index.html',
-          './lesen.html',
-          './musik.html',
-          './manifest.json',
-          './manifest-lese.json',
-          './manifest-musik.json',
-          './apple-touch-icon.png',
-          './apple-touch-icon-lese.png',
-          './favicon-32x32.png',
-          './favicon-lese-32x32.png',
-          './icon-192.png',
-          './icon-lese-192.png',
-          './icon-512.png',
-          './icon-lese-512.png'
-        ];
-        self.addEventListener('install', e => {
-          e.waitUntil(
-            caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
-          );
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', e => {
-          e.waitUntil(
-            caches.keys().then(keys => Promise.all(
-              keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-            )).then(() => clients.claim())
-          );
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(
-            fetch(e.request)
-              .then(res => {
-                if (res && res.status === 200 && e.request.method === 'GET') {
-                  const resClone = res.clone();
-                  caches.open(CACHE_NAME).then(c => c.put(e.request, resClone));
-                }
-                return res;
-              })
-              .catch(() => caches.match(e.request).then(cached => cached || caches.match('./index.html')))
-          );
-        });
-      `;
-      try {
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-      } catch (err) {}
-    }
-
-    // =========================================================
     // WEB AUDIO SYNTHESIZER
     // =========================================================
     let audioCtx = null;
@@ -1774,6 +1797,7 @@
     function toggleAudio() {
       isSoundOn = !isSoundOn;
       document.getElementById('soundIcon').textContent = isSoundOn ? '🔊' : '🔇';
+      document.getElementById('soundToggleBtn').setAttribute('aria-pressed', String(isSoundOn));
     }
 
     function playTone(freq, type = 'sine', duration = 0.08, gainVal = 0.2) {
@@ -1860,17 +1884,28 @@
     // =========================================================
     // NAVIGATION & GLOBALE STERNE
     // =========================================================
-    function switchModule(id) {
-      ['clock', 'money', 'plusminus', 'thousand', 'multidiv', 'wordproblems'].forEach(m => {
-        const el = document.getElementById(`mod-${m}`);
-        const tab = document.getElementById(`tabBtn-${m}`);
-        if (el) el.classList.add('hidden');
-        if (tab) tab.classList.remove('active');
+    function setGrade(grade) {
+      const tabs = Array.from(document.querySelectorAll('.workshop-exercises .nav-tab[data-grade]'));
+      const first = tabs.find(tab => Number(tab.dataset.grade) === grade);
+      if (!first) return;
+      document.querySelectorAll('.grade-pill[data-grade]').forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.grade) === grade));
       });
-      const activeEl = document.getElementById(`mod-${id}`);
-      const activeTab = document.getElementById(`tabBtn-${id}`);
-      if (activeEl) activeEl.classList.remove('hidden');
-      if (activeTab) activeTab.classList.add('active');
+      tabs.forEach(tab => { tab.hidden = Number(tab.dataset.grade) !== grade; });
+      document.getElementById('gradeDescBadge').textContent = `${grade}. Klasse`;
+      document.getElementById('gradeIllustration').src = `./bilder/mathe-${grade}.webp`;
+      document.getElementById('gradeIntroText').textContent = ['Zähle, ergänze und rechne bis 20.', 'Rechne bis 100 und übe Uhrzeit und Geld.', 'Rechne bis 1000, übe Malnehmen und Teilen oder löse eine Sachaufgabe.'][grade - 1];
+      switchModule(first.getAttribute('aria-controls').slice(4));
+    }
+
+    function switchModule(id) {
+      document.querySelectorAll('.nav-tab[aria-controls]').forEach(tab => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        const active = panel.id === `mod-${id}`;
+        panel.classList.toggle('hidden', !active);
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
 
       if (id === 'plusminus') setTimeout(renderPMLine, 40);
       if (id === 'multidiv') setTimeout(renderMDLine, 40);
@@ -1881,6 +1916,60 @@
     function addStars(n) {
       const el = document.getElementById('starCounter');
       el.textContent = parseInt(el.textContent, 10) + n;
+    }
+
+    function initTwentyPractice() {
+      const form = document.getElementById('twentyForm');
+      const input = document.getElementById('twentyAnswer');
+      const question = document.getElementById('twentyQuestion');
+      const feedback = document.getElementById('twentyFeedback');
+      const dots = document.getElementById('twentyDots');
+      const hint = document.getElementById('twentyHint');
+      const randomNumber = max => 1 + Math.floor(Math.random() * max);
+      let adding = false;
+      let expected;
+      let solved;
+
+      function newTask() {
+        adding = !adding;
+        solved = false;
+        const a = randomNumber(adding ? 19 : 20);
+        const b = randomNumber(adding ? 20 - a : a);
+        expected = adding ? a + b : a - b;
+        question.textContent = `${a} ${adding ? '+' : '−'} ${b} =`;
+        input.value = '';
+        feedback.textContent = '';
+        hint.textContent = adding
+          ? `Zu ${a} Punkten kommen ${b} dazu. Zähle alle gefüllten Punkte.`
+          : `Von ${a} Punkten sind ${b} durchgestrichen. Zähle die übrigen gefüllten Punkte.`;
+        const points = Array.from({length: 20}, (_, index) => {
+          const point = document.createElement('span');
+          point.className = 'twenty-dot';
+          if (index < (adding ? a : expected)) point.dataset.state = 'first';
+          else if (index < (adding ? expected : a)) point.dataset.state = adding ? 'added' : 'removed';
+          return point;
+        });
+        dots.replaceChildren(...points);
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (input.valueAsNumber === expected) {
+          feedback.textContent = `Richtig! Das Ergebnis ist ${expected}.`;
+          if (!solved) {
+            addStars(1);
+            playChime();
+            solved = true;
+          }
+        } else {
+          feedback.textContent = 'Versuch es noch einmal. Die Zählhilfe kann dir helfen.';
+        }
+      });
+      document.getElementById('twentyNext').addEventListener('click', () => {
+        newTask();
+        input.focus();
+      });
+      newTask();
     }
 
     // =========================================================
@@ -7669,6 +7758,7 @@
     // INITIALISIERUNG BEI LADEN
     // =========================================================
     window.onload = function() {
+      initTwentyPractice();
       initClock();
       initMoney();
       calcPMSteps();
@@ -7680,6 +7770,8 @@
       initMDQuiz();
       initTHQuiz();
       initWordProblems();
+      const grade = new URLSearchParams(window.location.search).get('klasse');
+      setGrade(/^[1-3]$/.test(grade) ? Number(grade) : 1);
     };
   </script>
 </body>

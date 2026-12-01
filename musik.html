@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Musik-Werkstatt – Grundschule Klasse 3</title>
+  <title>Musik-Werkstatt: Rhythmus &amp; Notenwerte für Klasse 3 | ProfEngel Kids</title>
+  <meta name="description" content="Notenwerte und Rhythmus spielerisch verstehen: Ta, Tao und Taoao hören, selbst Takte bauen und Zählzeiten üben – interaktive Musik-Werkstatt für die Grundschule, kostenlos und ohne Anmeldung.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://profengel.de/kids/werkstatt/musik.html">
+  <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ProfEngel Kids"><meta property="og:title" content="Musik-Werkstatt: Rhythmus &amp; Notenwerte für Klasse 3 | ProfEngel Kids"><meta property="og:description" content="Notenwerte und Rhythmus spielerisch verstehen: Ta, Tao und Taoao hören, selbst Takte bauen und Zählzeiten üben – interaktive Musik-Werkstatt für die Grundschule, kostenlos und ohne Anmeldung."><meta property="og:url" content="https://profengel.de/kids/werkstatt/musik.html"><meta property="og:image" content="https://profengel.de/assets/og-kids.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
   
   <!-- PWA & Mobile Icons -->
   <link rel="manifest" href="./manifest-musik.json">
@@ -72,46 +76,6 @@
     }
 
     /* Navigation */
-    .nav-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    @media (max-width: 680px) {
-      .nav-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-      }
-      .nav-tab {
-        padding: 7px 4px !important;
-        font-size: 11.5px !important;
-        border-radius: 14px !important;
-      }
-    }
-
-    .nav-tab {
-      background: #fdf2f8;
-      border: 2px solid transparent;
-      color: #831843;
-      padding: 10px 6px;
-      border-radius: 18px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab.active {
-      background: #db2777;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.35);
-      border-color: #be185d;
-    }
-
     .btn {
       border: none;
       border-radius: 14px;
@@ -344,49 +308,85 @@
     .orff-fell { border-color: #fda4af; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%); }
 
     .hidden { display: none !important; }
+    /* ProfEngel integration: keep navigation inside narrow phone viewports. */
+    @media (max-width: 680px) {
+      header.card > div:first-child { flex-wrap: wrap; gap: 10px; }
+      header.card > div:first-child > div { max-width: 100%; min-width: 0; flex-wrap: wrap; }
+    }
   </style>
+  <link rel="stylesheet" href="./werkstatt.css?v=7d3d96219ac8">
+  <script defer src="./pwa.js"></script>
+  <script defer src="./stimmen.js"></script>
 </head>
-<body>
+<body class="workshop-page">
 
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="app-shell">
+  <div class="app-shell workshop-shell">
     
     <!-- HEADER -->
-    <header class="card" style="padding: 12px 18px; display: flex; flex-direction: column; gap: 10px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #fce7f3; padding-bottom: 8px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 44px; height: 44px; border-radius: 14px; background: #db2777; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 3px 8px rgba(219, 39, 119, 0.4);">
-            🎵
-          </div>
-          <div>
-            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #831843; line-height: 1.1;">Musik-Werkstatt</h1>
-            <span style="font-size: 11px; color: #9d174d; font-weight: 700;">Grundschule Klasse 3 • Zählzeiten • Noten-Waggons • Klaviatur</span>
-          </div>
+    <header class="workshop-header">
+      <a class="workshop-brand" href="./start.html">← Alle Lernwerkstätten</a>
+      <div class="workshop-heading">
+        <span class="workshop-icon" data-subject="musik" aria-hidden="true">🎵</span>
+        <div>
+          <h1>Musik-Werkstatt</h1>
+          <p class="workshop-grades">3. Klasse · Rhythmus, Noten und Instrumente</p>
         </div>
-
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <a href="./index.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #fef3c7; color: #92400e; border: 1.5px solid #fde68a;" title="Zur Mathe-Werkstatt">
-            🎒 Mathe
-          </a>
-          <a href="./lesen.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #e0e7ff; color: #3730a3; border: 1.5px solid #c7d2fe;" title="Zur Lese-Werkstatt">
-            📖 Lesen
-          </a>
-          <a href="./hus.html" class="btn btn-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd;" title="Zur HUS-Werkstatt">
-            🌦️ HUS-Werkstatt
-          </a>
-          <div style="background: #fdf2f8; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 4px 10px; display: flex; align-items: center; gap: 6px;">
-            <span style="font-size: 18px;">⭐</span>
-            <span id="starCounter" class="font-num" style="font-weight: 800; color: #9d174d; font-size: 16px;">0</span>
-          </div>
-          <button id="soundToggleBtn" onclick="toggleAudio()" class="btn btn-secondary" style="padding: 6px 10px; font-size: 16px;" title="Ton umschalten">
-            <span id="soundIcon">🔊</span>
+        <div class="workshop-tools">
+          <div class="workshop-stars"><span>⭐</span><span id="starCounter" class="font-num">0</span></div>
+          <button type="button" class="workshop-sound" id="soundToggleBtn" onclick="toggleAudio()" aria-label="Ton ein- oder ausschalten" aria-pressed="true" title="Ton ein- oder ausschalten">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
         </div>
       </div>
+      <div class="workshop-voices" data-workshop="musik" role="group" aria-label="Einführung anhören">
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="ProfEngel: Ansage abspielen oder stoppen" data-src="./audio/musik-profengel.de.mp3" data-speaker="ProfEngel">
+          <img src="./portraets/profengel.webp" width="32" height="32" alt="">
+          <span>ProfEngel</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Eve: Ansage abspielen oder stoppen" data-src="./audio/musik-eve.de.mp3" data-speaker="Eve">
+          <img src="./portraets/eve.webp" width="32" height="32" alt="">
+          <span>Eve</span>
+        </button>
+        <button type="button" class="workshop-voice" aria-pressed="false" aria-label="Hugo: Ansage abspielen oder stoppen" data-src="./audio/musik-hugo.de.mp3" data-speaker="Hugo">
+          <img src="./portraets/hugo.webp" width="32" height="32" alt="">
+          <span>Hugo</span>
+        </button>
+        <audio preload="none" playsinline></audio>
+        <span class="workshop-voice-status" role="status"></span>
+      </div>
+      <details class="workshop-transcript">
+        <summary>Ansagen nachlesen <small>KI-Stimmen</small></summary>
+        <p><strong>ProfEngel</strong> Willkommen in der Musik-Werkstatt für die dritte Klasse! Oben findest du unter anderem das Notenhaus, die Notenwaage und die Klaviatur. Wähle aus, was du hören oder spielen möchtest.</p>
+        <p><strong>Eve</strong> Noten können unterschiedlich lange klingen. Im Notenhaus und auf der Notenwaage findest du heraus, wie lange sie dauern. Hör genau hin und vergleiche zwei unterschiedliche Notenwerte.</p>
+        <p><strong>Hugo</strong> Wähle die Klaviatur oder ein Instrument und tippe einen Ton an. Klatsch einen kurzen Rhythmus und spiele ihn nach. Wenn du nichts hörst, kannst du zuerst die Hörprobe starten.</p>
+      </details>
+      <nav class="workshop-switch" aria-label="Lernwerkstatt wechseln">
+        <a href="./"><span class="workshop-nav-icon" data-subject="mathe" aria-hidden="true">🧮</span><span>Mathe</span></a>
+        <a href="./lesen.html"><span class="workshop-nav-icon" data-subject="lesen" aria-hidden="true">📖</span><span>Lesen</span></a>
+        <a href="./musik.html" aria-current="page"><span class="workshop-nav-icon" data-subject="musik" aria-hidden="true">🎵</span><span>Musik</span></a>
+        <a href="./hus.html"><span class="workshop-nav-icon" data-subject="hus" aria-hidden="true">🌦️</span><span>HUS</span></a>
+      </nav>
+    </header>
 
-      <!-- NAVIGATION -->
-      <nav class="nav-bar">
+    <section class="workshop-selector" aria-labelledby="exercisesTitle">
+      <h2 id="exercisesTitle">Übung auswählen</h2>
+      <div class="grade-bar">
+        <div class="grade-bar-heading">Klassenstufe <span class="grade-current">3. Klasse</span></div>
+        <div class="grade-pill-group" role="group" aria-label="Klassenstufe">
+          <button type="button" class="grade-pill" id="gradeBtn-1" data-grade="1" aria-pressed="false" disabled><span aria-hidden="true">🟢</span> 1. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-2" data-grade="2" aria-pressed="false" disabled><span aria-hidden="true">🟡</span> 2. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-3" data-grade="3" aria-pressed="true"><span aria-hidden="true">🟠</span> 3. Klasse</button>
+          <button type="button" class="grade-pill" id="gradeBtn-4" data-grade="4" aria-pressed="false" disabled><span aria-hidden="true">🟣</span> 4. Klasse</button>
+        </div>
+        <p class="grade-note">Aktuell gibt es hier Übungen für die 3. Klasse.</p>
+      </div>
+      <div class="workshop-intro" id="gradeIntro">
+        <img id="gradeIllustration" src="./bilder/musik-3.webp" width="960" height="540" alt="" decoding="async">
+        <p id="gradeIntroText">Spiel einen Rhythmus, entdecke Noten und probiere Instrumente aus.</p>
+      </div>
+      <nav class="workshop-exercises" aria-label="Musikübungen">
         <button id="tabBtn-wagon" onclick="switchMusicTab('wagon')" class="nav-tab active" title="Noten-Waggons & Metronom">
           <span style="font-size: 16px;">🚂</span> <span>Noten-Waggons</span>
         </button>
@@ -412,7 +412,23 @@
           <span style="font-size: 16px;">🕵️</span> <span>Töne-Detektiv</span>
         </button>
       </nav>
-    </header>
+    </section>
+
+    <div class="workshop-audio" role="group" aria-label="Tonwiedergabe">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#831843;">
+        <button type="button" class="btn btn-secondary" onclick="testAudio()" style="padding:6px 10px;font-size:12px;">🔈 Ton testen</button>
+        <span id="audioStatus" role="status" aria-live="polite">Tippe auf ein Instrument oder auf „Ton testen“.</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#831843;">
+        <label for="audioOutputMode">Tonwiedergabe:</label>
+        <select id="audioOutputMode" onchange="changeAudioOutput(this.value)" style="max-width:100%;padding:6px;border-radius:8px;border:1px solid #fbcfe8;background:white;color:#831843;">
+          <option value="direct">Standard</option>
+          <option value="media">Kompatibel (z. B. Chrome auf iPad)</option>
+        </select>
+      </div>
+      <audio id="musicMediaOutput" playsinline preload="none"></audio>
+      <audio id="audioProbe" playsinline preload="auto" src="./audio/tonprobe-v1.wav"></audio>
+    </div>
 
 
     <!-- ========================================================= -->
@@ -1012,73 +1028,130 @@
   <!-- ========================================================= -->
   <script>
     // =========================================================
-    // INLINE SERVICE WORKER (100% OFFLINE)
-    // =========================================================
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'musikwerkstatt-offline-v2';
-        const ASSETS = [
-          './',
-          './index.html',
-          './lesen.html',
-          './musik.html',
-          './manifest.json',
-          './manifest-lese.json',
-          './manifest-musik.json',
-          './apple-touch-icon.png',
-          './favicon-32x32.png',
-          './icon-192.png',
-          './icon-512.png'
-        ];
-        self.addEventListener('install', e => {
-          e.waitUntil(
-            caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
-          );
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', e => {
-          e.waitUntil(
-            caches.keys().then(keys => Promise.all(
-              keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-            )).then(() => clients.claim())
-          );
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(
-            fetch(e.request)
-              .then(res => {
-                if (res && res.status === 200 && e.request.method === 'GET') {
-                  const resClone = res.clone();
-                  caches.open(CACHE_NAME).then(c => c.put(e.request, resClone));
-                }
-                return res;
-              })
-              .catch(() => caches.match(e.request).then(cached => cached || caches.match('./musik.html')))
-          );
-        });
-      `;
-      try {
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-      } catch (err) {}
-    }
-
-    // =========================================================
     // WEB AUDIO SYNTHESIZER (KLAVIER & METRONOM)
     // =========================================================
     let audioCtx = null;
     let isSoundOn = true;
     let currentInstrument = 'piano'; // 'piano' or 'bells'
+    let audioGestureSeen = false;
+    let audioMaster = null;
+    let audioMediaDestination = null;
+    let audioOutputMode = /CriOS/.test(navigator.userAgent) ? 'media' : 'direct';
+    document.getElementById('audioOutputMode').value = audioOutputMode;
+
+    function configureAudioOutput(ctx) {
+      if (!audioMaster) audioMaster = ctx.createGain();
+      audioMaster.disconnect();
+      if (audioOutputMode === 'media') {
+        if (!audioMediaDestination) {
+          audioMediaDestination = ctx.createMediaStreamDestination();
+          document.getElementById('musicMediaOutput').srcObject = audioMediaDestination.stream;
+        }
+        audioMaster.connect(audioMediaDestination);
+      } else {
+        document.getElementById('musicMediaOutput').pause();
+        audioMaster.connect(ctx.destination);
+      }
+    }
+
+    function activateMediaOutput() {
+      if (audioOutputMode === 'media') {
+        const player = document.getElementById('musicMediaOutput');
+        player.muted = false;
+        player.volume = 1;
+        const result = player.play();
+        if (result) result.catch(audioError);
+      }
+    }
+
+    function changeAudioOutput(mode) {
+      audioOutputMode = mode === 'media' ? 'media' : 'direct';
+      if (audioCtx && audioCtx.state !== 'closed') configureAudioOutput(audioCtx);
+      playTone(523.25, 0.7);
+    }
+
+    ['pointerdown', 'keydown', 'click'].forEach(type => {
+      document.addEventListener(type, event => { if (event.isTrusted) audioGestureSeen = true; }, { capture: true });
+    });
+
+    function setAudioStatus(message) {
+      const status = document.getElementById('audioStatus');
+      if (status) status.textContent = message;
+    }
+
+    function audioError(error) {
+      console.warn('Musik-Werkstatt: Audioausgabe fehlgeschlagen', error);
+      setAudioStatus('Ton konnte nicht starten. Tippe nochmals auf „Ton testen“ und prüfe die Medienlautstärke.');
+    }
 
     function getAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioCtx || audioCtx.state === 'closed') {
+        // Where supported, music uses the media playback session rather than
+        // the ambient session (which can be silenced by the iPhone mute switch).
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (error) { /* optional API */ }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error('Web Audio wird von diesem Browser nicht unterstützt.');
+        audioCtx = new AudioContextClass();
+        audioMaster = null;
+        audioMediaDestination = null;
+        configureAudioOutput(audioCtx);
+      }
       return audioCtx;
+    }
+
+    function withAudio(play) {
+      // Initialization also renders presets; it must not open an audio session.
+      if (!isSoundOn || !audioGestureSeen) return;
+      try {
+        const ctx = getAudio();
+        // Start the native player inside the click, before awaiting resume().
+        activateMediaOutput();
+        const start = () => {
+          if (!isSoundOn) return;
+          if (ctx.state !== 'running') {
+            setAudioStatus('Ton noch nicht freigegeben. Tippe auf „Ton testen“.');
+            return;
+          }
+          try {
+            play(ctx);
+            setAudioStatus('Instrument gestartet. Falls es stumm bleibt, wechsle die Tonwiedergabe und spiele erneut.');
+          } catch (error) { audioError(error); }
+        };
+        if (ctx.state === 'running') start();
+        else {
+          // Resume suspended AND interrupted contexts, inside the user action.
+          setAudioStatus('Ton wird aktiviert …');
+          const reminder = setTimeout(() => {
+            if (isSoundOn && ctx.state !== 'running') setAudioStatus('Ton noch nicht freigegeben. Tippe auf „Ton testen“.');
+          }, 1500);
+          ctx.resume().then(start).catch(audioError).finally(() => clearTimeout(reminder));
+        }
+      } catch (error) { audioError(error); }
+    }
+
+    function testAudio() {
+      isSoundOn = true;
+      document.getElementById('soundIcon').textContent = '🔊';
+      document.getElementById('soundToggleBtn').setAttribute('aria-pressed', 'true');
+      const probe = document.getElementById('audioProbe');
+      probe.muted = false;
+      probe.volume = 1;
+      probe.currentTime = 0;
+      const result = probe.play();
+      if (result) result.then(() => setAudioStatus('Hörprobe läuft: drei Töne. Danach kannst du die Instrumente spielen.')).catch(audioError);
     }
 
     function toggleAudio() {
       isSoundOn = !isSoundOn;
       document.getElementById('soundIcon').textContent = isSoundOn ? '🔊' : '🔇';
+      document.getElementById('soundToggleBtn').setAttribute('aria-pressed', String(isSoundOn));
+      if (isSoundOn) testAudio();
+      else {
+        document.getElementById('audioProbe').pause();
+        document.getElementById('musicMediaOutput').pause();
+        if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(audioError);
+        setAudioStatus('Ton ausgeschaltet. Mit „Ton testen“ wieder einschalten.');
+      }
     }
 
     function setInstrument(inst) {
@@ -1091,8 +1164,7 @@
     // Warmer Klavierklang / Glockenspielklang
     function playTone(freq, duration = 0.5, type = 'piano') {
       if (!isSoundOn) return;
-      try {
-        const ctx = getAudio();
+      withAudio(ctx => {
         const now = ctx.currentTime;
         
         // 2 Oszillatoren für vollen Sound
@@ -1119,20 +1191,19 @@
 
         osc1.connect(gainNode);
         osc2.connect(gainNode);
-        gainNode.connect(ctx.destination);
+        gainNode.connect(audioMaster);
 
         osc1.start(now);
         osc2.start(now);
         osc1.stop(now + duration * 1.5);
         osc2.stop(now + duration * 1.5);
-      } catch (e) {}
+      });
     }
 
     // Metronom-Klick (hoch für 1, tief für 2, 3, 4)
     function playMetronomeClick(isFirstBeat = false) {
       if (!isSoundOn) return;
-      try {
-        const ctx = getAudio();
+      withAudio(ctx => {
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1141,10 +1212,10 @@
         gain.gain.setValueAtTime(0.3, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(audioMaster);
         osc.start(now);
         osc.stop(now + 0.05);
-      } catch (e) {}
+      });
     }
 
     function playChime() {
@@ -2036,6 +2107,12 @@
       renderSongSheet();
     }
 
+    document.addEventListener('kids-narration-play', () => {
+      if (wagonPlaying) stopWagonPlayback();
+      if (songPlaying || songPracticing) stopSongPlay();
+      document.getElementById('audioProbe').pause();
+    });
+
     function playNextSongNote() {
       if (!songPlaying) return;
       const song = SONGS_DB[currentSongIdx];
@@ -2634,8 +2711,7 @@
 
     function playOrffSound(id) {
       if (!isSoundOn) return;
-      try {
-        const ctx = getAudio();
+      withAudio(ctx => {
         const now = ctx.currentTime;
 
         if (id === 'klanghoelzer' || id === 'holzblock' || id === 'kastagnetten') {
@@ -2646,14 +2722,14 @@
           osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
           g.gain.setValueAtTime(0.6, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-          osc.connect(g); g.connect(ctx.destination);
+          osc.connect(g); g.connect(audioMaster);
           osc.start(now); osc.stop(now + 0.08);
           if (id === 'kastagnetten') {
             setTimeout(() => {
               const o2 = ctx.createOscillator(); const g2 = ctx.createGain();
               o2.type = 'triangle'; o2.frequency.setValueAtTime(1450, ctx.currentTime);
               g2.gain.setValueAtTime(0.5, ctx.currentTime); g2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
-              o2.connect(g2); g2.connect(ctx.destination); o2.start(); o2.stop(ctx.currentTime + 0.07);
+              o2.connect(g2); g2.connect(audioMaster); o2.start(); o2.stop(ctx.currentTime + 0.07);
             }, 90);
           }
         } else if (id === 'rassel' || id === 'guiro' || id === 'schellenkranz' || id === 'becken') {
@@ -2673,7 +2749,7 @@
           const g = ctx.createGain();
           g.gain.setValueAtTime(0.5, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + len);
-          src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+          src.connect(filter); filter.connect(g); g.connect(audioMaster);
           src.start(now);
         } else if (id === 'triangel' || id === 'glockenspiel' || id === 'metallofon') {
           const base = id === 'triangel' ? 1950 : id === 'glockenspiel' ? 1046.5 : 523.25;
@@ -2684,7 +2760,7 @@
             osc.frequency.setValueAtTime(base * ratio, now);
             g.gain.setValueAtTime(0.35 / (idx + 1), now);
             g.gain.exponentialRampToValueAtTime(0.0005, now + (id === 'triangel' ? 1.4 : 0.9));
-            osc.connect(g); g.connect(ctx.destination);
+            osc.connect(g); g.connect(audioMaster);
             osc.start(now); osc.stop(now + 1.5);
           });
         } else if (id === 'xylofon') {
@@ -2700,10 +2776,10 @@
           osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
           g.gain.setValueAtTime(0.8, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-          osc.connect(g); g.connect(ctx.destination);
+          osc.connect(g); g.connect(audioMaster);
           osc.start(now); osc.stop(now + 0.32);
         }
-      } catch (e) {}
+      });
     }
 
     function switchOrffMode(mode) {

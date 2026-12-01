@@ -1,0 +1,358 @@
+.workshop-page {
+  background: #f3f6f2;
+  color: #23383b;
+}
+
+.workshop-shell {
+  width: 100%;
+  max-width: 980px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 14px;
+}
+
+.workshop-shell > .card,
+.workshop-shell > .content-box,
+.workshop-header,
+.workshop-selector,
+.workshop-audio {
+  min-width: 0;
+  border: 1px solid #d5dfd9;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(32, 63, 53, .05);
+}
+
+.workshop-header,
+.workshop-selector,
+.workshop-audio {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.workshop-brand {
+  width: fit-content;
+  color: #24666a;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.workshop-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.workshop-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 25px;
+  background: #e8f2ed;
+}
+
+.workshop-icon[data-subject="mathe"] { background: #f9e5a8; }
+.workshop-icon[data-subject="lesen"] { background: #e1e4ff; }
+.workshop-icon[data-subject="musik"] { background: #f8dbec; }
+.workshop-icon[data-subject="hus"] { background: #d9eef8; }
+
+.workshop-heading h1 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 29px);
+  line-height: 1.15;
+  color: #203b3d;
+}
+
+.workshop-grades {
+  margin: 4px 0 0;
+  color: #446362;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workshop-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.workshop-stars,
+.workshop-sound,
+.workshop-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #d3ded7;
+  border-radius: 12px;
+  background: #f3f7f4;
+  color: #244448;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workshop-stars {
+  min-width: 54px;
+}
+
+.workshop-sound {
+  min-width: 44px;
+  cursor: pointer;
+}
+
+.workshop-sound span {
+  font-size: 17px;
+}
+
+.workshop-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.workshop-switch a {
+  text-decoration: none;
+  padding-inline: 5px;
+}
+.workshop-nav-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  height: 23px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.workshop-nav-icon[data-subject="mathe"] { background: #f9e5a8; }
+.workshop-nav-icon[data-subject="lesen"] { background: #e1e4ff; }
+.workshop-nav-icon[data-subject="musik"] { background: #f8dbec; }
+.workshop-nav-icon[data-subject="hus"] { background: #d9eef8; }
+
+
+.workshop-switch a[aria-current="page"] {
+  background: #24666a;
+  border-color: #24666a;
+  color: #fff;
+}
+
+.workshop-selector h2 {
+  margin: 0;
+  color: #203b3d;
+  font-size: 17px;
+}
+
+.workshop-exercises {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.workshop-exercises .nav-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #d3ded7;
+  border-radius: 12px;
+  background: #f3f7f4;
+  color: #244448;
+  font-size: 13px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.workshop-exercises .nav-tab.active {
+  background: #24666a;
+  border-color: #24666a;
+  color: #fff;
+}
+
+.workshop-header :is(a, button):focus-visible,
+.workshop-selector :is(button, summary):focus-visible {
+  outline: 3px solid #ab611a;
+  outline-offset: 2px;
+}
+
+.workshop-selector .topic-bar {
+  margin: 0;
+  background: #f3f7f4;
+  border-color: #d3ded7;
+}
+
+.grade-bar {
+  display: grid;
+  gap: 7px;
+  padding: 9px 10px;
+  border: 1px solid #d3ded7;
+  border-radius: 14px;
+  background: #f3f7f4;
+}
+
+.grade-bar-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #355456;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.grade-current {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #dcece3;
+}
+
+.grade-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.grade-pill {
+  min-height: 38px;
+  padding: 5px 9px;
+  border: 1px solid #c8d6cf;
+  border-radius: 10px;
+  background: #fff;
+  color: #294649;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.grade-pill[data-grade="1"] { --grade-fill: #dcfce7; --grade-line: #258352; }
+.grade-pill[data-grade="2"] { --grade-fill: #fef3c7; --grade-line: #9c610a; }
+.grade-pill[data-grade="3"] { --grade-fill: #ffedd5; --grade-line: #b94b18; }
+.grade-pill[data-grade="4"] { --grade-fill: #ede9fe; --grade-line: #7154ab; }
+
+.grade-pill[aria-pressed="true"] {
+  background: var(--grade-fill, #dcece3);
+  border-color: var(--grade-line, #24666a);
+  box-shadow: inset 0 0 0 1px var(--grade-line, #24666a);
+}
+
+.grade-pill:disabled {
+  border-style: dashed;
+  background: transparent;
+  color: #586867;
+  cursor: default;
+}
+
+.grade-pill:disabled span { filter: grayscale(1); }
+.grade-note { margin: 0; font-size: 12px; color: #526764; }
+
+.workshop-intro {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(90px, 30vw, 172px)) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.workshop-intro img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.workshop-intro p { margin: 0; color: #345456; font-size: clamp(13px, 2.4vw, 16px); font-weight: 700; }
+.workshop-exercises .nav-tab[hidden] { display: none; }
+
+.workshop-audio {
+  gap: 8px;
+}
+
+@media (max-width: 650px) {
+  .workshop-header,
+  .workshop-selector,
+  .workshop-audio {
+    padding: 12px;
+  }
+
+  .workshop-exercises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workshop-tools {
+    margin-left: 0;
+  }
+}
+
+
+@media (max-width: 430px) {
+  .workshop-switch a { flex-direction: column; gap: 2px; padding: 5px 2px; }
+}
+
+.workshop-hub {
+  --line: #d5dfd9;
+  --radius: 20px;
+  --ink: #203b3d;
+  --muted: #446362;
+  --petrol: #24666a;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.workshop-hub *, .workshop-hub *::before, .workshop-hub *::after { box-sizing: inherit; }
+.workshop-hub .workshop-shell { display: grid; }
+.workshop-hub [hidden] { display: none; }
+.workshop-install p { margin: 0; }
+.workshop-install #pwa-status { color: #295e55; font-size: 14px; font-weight: 700; }
+.workshop-install summary { color: #24666a; font-weight: 700; cursor: pointer; }
+.workshop-install details p { margin-top: 8px; font-size: 14px; }
+.workshop-install-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #24666a;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.workshop-voices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.workshop-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid #d3ded7;
+  border-radius: 12px;
+  background: #f3f7f4;
+  color: #244448;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.workshop-voice img { border-radius: 50%; }
+.workshop-voice[aria-pressed="true"] { border-color: #24666a; background: #dfede4; }
+.workshop-voice-status { color: #446362; font-size: 13px; }
+.workshop-transcript { color: #355456; font-size: 13px; }
+.workshop-transcript summary { width: fit-content; color: #24666a; cursor: pointer; font-weight: 700; }
+.workshop-transcript summary small { margin-left: 6px; color: #446362; }
+.workshop-transcript p { margin: 8px 0 0; }
