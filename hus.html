@@ -72,9 +72,45 @@
     }
 
     /* Navigation */
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 1.5px solid #e2e8f0;
+    }
+    .topic-pill {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .topic-pill.active-wetter {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+    }
+    .topic-pill.active-strategeme {
+      background: #ea580c;
+      border-color: #c2410c;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3);
+    }
     .nav-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
     @media (max-width: 680px) {
@@ -266,8 +302,8 @@
             🌦️
           </div>
           <div>
-            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #0c4a6e; line-height: 1.1;">HUS-Werkstatt: Wetter</h1>
-            <span style="font-size: 11px; color: #0369a1; font-weight: 700;">Heimat- und Sachunterricht Klasse 3 • Wolken • Wasserkreislauf • Gewitter</span>
+            <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #0c4a6e; line-height: 1.1;">HUS-Werkstatt</h1>
+            <span style="font-size: 11px; color: #0369a1; font-weight: 700;">Heimat- und Sachunterricht Klasse 3 • Wetter • Strategeme & mehr</span>
           </div>
         </div>
 
@@ -291,8 +327,22 @@
         </div>
       </div>
 
-      <!-- NAVIGATION -->
-      <nav class="nav-bar">
+      <!-- THEMEN-AUSWAHL (MULTI-TOPIC) -->
+      <div class="topic-bar">
+        <span style="font-size: 11.5px; font-weight: 900; color: #64748b; text-transform: uppercase;">📚 HUS-Thema:</span>
+        <button id="topicBtn-wetter" onclick="switchHusTopic('wetter')" class="topic-pill active-wetter">
+          <span>🌦️</span> <span>Wetter</span>
+        </button>
+        <button id="topicBtn-strategeme" onclick="switchHusTopic('strategeme')" class="topic-pill">
+          <span>🦊</span> <span>Schlaue Strategeme</span>
+        </button>
+        <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; padding: 4px 10px; border: 1.5px dashed #cbd5e1; border-radius: 999px;">
+          ✨ + Weitere Themen folgen
+        </span>
+      </div>
+
+      <!-- NAVIGATION FÜR THEMA: WETTER -->
+      <nav id="husWetterNav" class="nav-bar">
         <button id="tabBtn-studio" onclick="switchHusTab('studio')" class="nav-tab active" title="Die 4 Wettererscheinungen & Wetter-Maschine">
           <span style="font-size: 16px;">🌦️</span> <span>Wetter-Studio</span>
         </button>
@@ -308,9 +358,6 @@
         <button id="tabBtn-puzzle" onclick="switchHusTab('puzzle')" class="nav-tab" title="Gewitter-Rätsel & Wetter-Quiz">
           <span style="font-size: 16px;">🧩</span> <span>Wetter-Rätsel</span>
         </button>
-        <button id="tabBtn-strategems" onclick="switchHusTab('strategems')" class="nav-tab" title="Schlaue Köpfchen-Tricks (Strategeme)">
-          <span style="font-size: 16px;">🦊</span> <span>Schlaue Strategeme</span>
-        </button>
       </nav>
     </header>
 
@@ -321,9 +368,15 @@
     <main id="tab-studio" class="card" style="display: flex; flex-direction: column; gap: 14px;">
       
       <!-- Merksatz aus dem Heft (Seite 1) -->
-      <div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px;">
-        <div style="font-size: 14px; font-weight: 900; color: #78350f;">
-          ☀️ + 💨 + 🌧️ = <strong>Wetter!</strong> Die 4 Wettererscheinungen:
+      <div style="background: #fffbeb; border: 2px solid #fde68a; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <img src="./img-hus-wetter.jpg" alt="Wetter Illustration" onerror="this.style.display='none'" style="width: 78px; height: 78px; object-fit: cover; border-radius: 14px; border: 2px solid #fcd34d; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+          <div style="flex: 1; min-width: 200px;">
+            <div style="font-size: 15px; font-weight: 900; color: #78350f;">
+              ☀️ + 💨 + 🌧️ = <strong>Wetter!</strong> Die 4 Wettererscheinungen:
+            </div>
+            <div style="font-size: 12px; color: #92400e; font-weight: 600;">Stelle unten an den Reglern Temperatur, Wind, Wolken und Niederschlag ein und beobachte die Wetter-Landschaft!</div>
+          </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 12px;">
           <div style="background: #ffffff; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 8px;">
@@ -634,8 +687,8 @@
       
       <!-- Header & Erklärung -->
       <div style="background: linear-gradient(135deg, #fff7ed, #fef3c7); border: 2px solid #fdba74; border-radius: 20px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 32px;">🦊</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="./img-hus-strategeme.jpg" alt="Schlauer Fuchs" onerror="this.style.display='none'" style="width: 72px; height: 72px; object-fit: cover; border-radius: 16px; border: 2px solid #fb923c; box-shadow: 0 2px 8px rgba(234,88,12,0.18);">
           <div>
             <h2 style="margin: 0; font-size: 17px; font-weight: 900; color: #9a3412;">Schlaue Strategeme (Mit Köpfchen statt nur mit Kraft!)</h2>
             <span style="font-size: 12px; color: #c2410c; font-weight: 700;">Ein Strategem ist ein besonders kluger Trick, mit dem man Probleme löst – so schlau wie ein Fuchs!</span>
@@ -673,8 +726,8 @@
     // =========================================================
     if ('serviceWorker' in navigator) {
       const swCode = `
-        const CACHE_NAME = 'hus-wetter-offline-v2';
-        const ASSETS = ['./', './hus.html', './manifest-hus.json', './index.html', './lesen.html', './musik.html'];
+        const CACHE_NAME = 'hus-wetter-offline-v3';
+        const ASSETS = ['./', './hus.html', './manifest-hus.json', './img-hus-wetter.jpg', './img-hus-strategeme.jpg', './index.html', './lesen.html', './musik.html'];
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
           self.skipWaiting();
@@ -795,12 +848,34 @@
     }
 
     // =========================================================
-    // TAB NAVIGATION
+    // THEMEN- & TAB-NAVIGATION
     // =========================================================
+    let currentHusTopic = 'wetter';
+    let lastWetterTab = 'studio';
+
+    function switchHusTopic(topic) {
+      currentHusTopic = topic;
+      const bW = document.getElementById('topicBtn-wetter');
+      const bS = document.getElementById('topicBtn-strategeme');
+      const wNav = document.getElementById('husWetterNav');
+      if (bW) bW.className = (topic === 'wetter') ? 'topic-pill active-wetter' : 'topic-pill';
+      if (bS) bS.className = (topic === 'strategeme') ? 'topic-pill active-strategeme' : 'topic-pill';
+      if (wNav) wNav.classList.toggle('hidden', topic !== 'wetter');
+
+      if (topic === 'wetter') {
+        switchHusTab(lastWetterTab || 'studio');
+      } else if (topic === 'strategeme') {
+        switchHusTab('strategems');
+      }
+    }
+
     function switchHusTab(id) {
+      if (id !== 'strategems') lastWetterTab = id;
       ['studio', 'clouds', 'precip', 'thunder', 'puzzle', 'strategems'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== id);
-        document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === id);
+        const el = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (el) el.classList.toggle('hidden', t !== id);
+        if (btn) btn.classList.toggle('active', t === id);
       });
       playTone(520, 0.06);
     }
