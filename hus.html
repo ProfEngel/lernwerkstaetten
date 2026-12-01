@@ -173,6 +173,26 @@
     .anim-hail { animation: rainFall 0.55s linear infinite; }
     .anim-vapor { animation: vaporRise 2.6s ease-out infinite; }
     .anim-sway { animation: windSway 1.4s ease-in-out infinite; transform-origin: bottom center; transform-box: fill-box; }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+    @keyframes slideRight {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(12px); }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(6deg) scale(1.08); }
+    }
+    .anim-bob { animation: floatBob 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-pulse { animation: pulseGlow 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-slide { animation: slideRight 2.0s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-flutter { animation: flutter 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
     /* Lückentext Chips */
     .gap-slot {
@@ -964,19 +984,19 @@
         <text x="16" y="205" font-size="12" font-weight="800" fill="#0c4a6e">Tief (über der Erde)</text>
 
         <!-- Federwolken (Cirrus) -->
-        <g onclick="selectCloudType('cirrus')" style="cursor:pointer; opacity:${activeType==='cirrus'?1:0.7};">
+        <g onclick="selectCloudType('cirrus')" class="anim-cloud" style="cursor:pointer; opacity:${activeType==='cirrus'?1:0.7};">
           <path d="M 190 30 Q 250 15 310 30 M 210 42 Q 280 28 350 40" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
           <text x="270" y="60" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">🪶 Federwolken</text>
         </g>
 
         <!-- Haufenwolken (Cumulus) -->
-        <g onclick="selectCloudType('cumulus')" style="cursor:pointer; opacity:${activeType==='cumulus'?1:0.75};">
+        <g onclick="selectCloudType('cumulus')" class="anim-bob" style="cursor:pointer; opacity:${activeType==='cumulus'?1:0.75};">
           <path d="M 170 135 Q 155 135 155 120 Q 155 102 180 102 Q 195 80 225 90 Q 250 82 265 105 Q 285 105 285 122 Q 285 135 265 135 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
           <text x="220" y="152" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">🐑 Haufenwolken</text>
         </g>
 
         <!-- Schäfchenwolken -->
-        <g onclick="selectCloudType('altocumulus')" style="cursor:pointer; opacity:${activeType==='altocumulus'?1:0.75};">
+        <g onclick="selectCloudType('altocumulus')" class="anim-cloud" style="cursor:pointer; animation-delay:0.8s; opacity:${activeType==='altocumulus'?1:0.75};">
           ${[0, 35, 70, 105].map((dx, i) => `<circle cx="${410 + dx}" cy="${110 + (i%2)*14}" r="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>`).join('')}
           <text x="462" y="152" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">☁️ Schäfchenwolken</text>
         </g>
@@ -984,7 +1004,7 @@
         <!-- Gewitterwolke -->
         <g onclick="selectCloudType('cumulonimbus')" style="cursor:pointer; opacity:${activeType==='cumulonimbus'?1:0.8};">
           <path d="M 480 220 Q 455 220 455 195 Q 455 170 495 170 Q 520 135 570 150 Q 615 135 635 172 Q 668 175 668 200 Q 668 220 635 220 Z" fill="#334155" stroke="#1e293b" stroke-width="2"/>
-          <polygon points="560,220 546,242 562,242 552,258 580,235 564,235" fill="#fde047"/>
+          <polygon points="560,220 546,242 562,242 552,258 580,235 564,235" fill="#fde047" style="animation: lightningFlash 2.2s infinite;"/>
           <text x="560" y="198" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">⛈️ Gewitterwolke</text>
         </g>
       `;
@@ -1162,11 +1182,20 @@
     function renderPrecipCards() {
       const grid = document.getElementById('precipCardsGrid');
       if (!grid) return;
+      const animMap = {
+        nebel: `<svg width="46" height="40" viewBox="0 0 46 40"><rect x="4" y="10" width="32" height="7" rx="3.5" fill="#cbd5e1" class="anim-cloud"/><rect x="10" y="22" width="32" height="7" rx="3.5" fill="#94a3b8" class="anim-cloud" style="animation-delay:0.5s;"/></svg>`,
+        reif: `<svg width="46" height="40" viewBox="0 0 46 40"><path d="M 8 32 Q 22 20 38 14" stroke="#78350f" stroke-width="3" fill="none"/><text x="20" y="20" font-size="14" class="anim-pulse">❄️</text><text x="31" y="16" font-size="11" class="anim-pulse" style="animation-delay:0.4s;">✨</text></svg>`,
+        regen: `<svg width="46" height="40" viewBox="0 0 46 40"><path d="M 10 18 Q 6 18 6 13 Q 6 8 14 8 Q 18 3 26 5 Q 33 4 36 10 Q 40 10 40 15 Q 40 18 35 18 Z" fill="#94a3b8"/><line x1="15" y1="20" x2="13" y2="30" stroke="#0284c7" stroke-width="2.5" class="anim-rain"/><line x1="24" y1="20" x2="22" y2="30" stroke="#0284c7" stroke-width="2.5" class="anim-rain" style="animation-delay:0.25s;"/><line x1="33" y1="20" x2="31" y2="30" stroke="#0284c7" stroke-width="2.5" class="anim-rain" style="animation-delay:0.5s;"/></svg>`,
+        schnee: `<svg width="46" height="40" viewBox="0 0 46 40"><text x="8" y="18" font-size="14" class="anim-snow">❄️</text><text x="24" y="16" font-size="14" class="anim-snow" style="animation-delay:0.8s;">❄️</text></svg>`,
+        tau: `<svg width="46" height="40" viewBox="0 0 46 40"><path d="M 8 34 Q 18 12 36 10" stroke="#16a34a" stroke-width="2.5" fill="none"/><circle cx="18" cy="20" r="3.5" fill="#38bdf8" class="anim-pulse"/><circle cx="28" cy="14" r="3" fill="#0284c7" class="anim-pulse" style="animation-delay:0.5s;"/></svg>`,
+        graupel: `<svg width="46" height="40" viewBox="0 0 46 40"><circle cx="14" cy="12" r="3" fill="#e2e8f0" stroke="#64748b" class="anim-rain"/><circle cx="26" cy="10" r="3" fill="#e2e8f0" stroke="#64748b" class="anim-rain" style="animation-delay:0.3s;"/><circle cx="35" cy="14" r="2.5" fill="#e2e8f0" stroke="#64748b" class="anim-rain" style="animation-delay:0.6s;"/></svg>`,
+        hagel: `<svg width="46" height="40" viewBox="0 0 46 40"><circle cx="14" cy="12" r="4.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" class="anim-hail"/><circle cx="28" cy="10" r="5.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" class="anim-hail" style="animation-delay:0.25s;"/></svg>`
+      };
       grid.innerHTML = PRECIP_DATA.map(p => `
         <div class="precip-card" onclick="playTone(540, 0.06)">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:28px;">${p.icon}</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <strong style="font-size:15px; color:#0c4a6e;">${p.name}</strong>
+            ${animMap[p.id] || `<span style="font-size:28px;">${p.icon}</span>`}
           </div>
           <p style="margin:0; font-size:12.5px; color:#475569; line-height:1.45;">${p.desc}</p>
         </div>
@@ -1379,12 +1408,12 @@
         quizPrompt: 'Leon will beim Fußball am Verteidiger vorbei. Er täuscht an, nach links zu laufen, passt aber blitzschnell nach rechts!',
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#eff6ff; border-radius:12px;">
           <circle cx="48" cy="42" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-          <text x="48" y="47" font-size="14" text-anchor="middle">👀</text>
+          <text x="48" y="47" font-size="14" text-anchor="middle" class="anim-pulse">👀</text>
           <path d="M 70 42 L 105 22" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
           <text x="118" y="25" font-size="11" font-weight="800" fill="#64748b">Finte! (Links)</text>
           <path d="M 70 46 Q 110 72 170 52" stroke="#16a34a" stroke-width="4" fill="none"/>
           <polygon points="178,49 166,46 170,58" fill="#16a34a"/>
-          <text x="195" y="54" font-size="18" text-anchor="middle">⚽</text>
+          <text x="195" y="54" font-size="18" text-anchor="middle" class="anim-bob">⚽</text>
         </svg>`
       },
       {
@@ -1398,7 +1427,7 @@
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fdf2f8; border-radius:12px;">
           <rect x="25" y="28" width="60" height="44" fill="#fbcfe8" stroke="#db2777" stroke-width="2" rx="4"/>
           <rect x="45" y="46" width="20" height="26" fill="#ffffff"/>
-          <text x="55" y="22" font-size="16" text-anchor="middle">😌🎵</text>
+          <text x="55" y="22" font-size="16" text-anchor="middle" class="anim-bob">😌🎵</text>
           <text x="155" y="48" font-size="12" font-weight="800" fill="#9d174d" text-anchor="middle">Ganz ruhig = Super stark!</text>
         </svg>`
       },
@@ -1411,11 +1440,11 @@
         example: 'Du leihst jemandem freiwillig deinen Ersatz-Radiergummi – und gewinnst dafür einen tollen neuen Freund!',
         quizPrompt: 'Tim teilt in der Pause ein Stück seiner Brezel mit dem neuen Mitschüler. Am nächsten Tag hilft ihm der neue Freund bei einer schweren Matheaufgabe!',
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fffbeb; border-radius:12px;">
-          <rect x="28" y="32" width="34" height="20" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <rect x="28" y="32" width="34" height="20" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2" class="anim-slide"/>
           <text x="45" y="68" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">Kleines</text>
           <path d="M 75 42 L 135 42" stroke="#f59e0b" stroke-width="3"/>
           <polygon points="142,42 132,36 132,48" fill="#f59e0b"/>
-          <text x="172" y="48" font-size="26" text-anchor="middle">💎</text>
+          <text x="172" y="48" font-size="26" text-anchor="middle" class="anim-pulse">💎</text>
           <text x="172" y="68" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">Großes!</text>
         </svg>`
       },
@@ -1430,8 +1459,8 @@
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#f0fdf4; border-radius:12px;">
           <rect x="30" y="30" width="36" height="32" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 2"/>
           <text x="48" y="51" font-size="14" text-anchor="middle">📦</text>
-          <text x="95" y="48" font-size="16" font-weight="900" fill="#16a34a">➔ 💡 ➔</text>
-          <text x="165" y="52" font-size="28" text-anchor="middle">🏰</text>
+          <text x="95" y="48" font-size="16" font-weight="900" fill="#16a34a" class="anim-pulse">➔ 💡 ➔</text>
+          <text x="165" y="52" font-size="28" text-anchor="middle" class="anim-bob">🏰</text>
         </svg>`
       },
       {
@@ -1445,7 +1474,7 @@
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#fef2f2; border-radius:12px;">
           <polygon points="30,45 65,18 100,45" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
           <rect x="40" y="45" width="50" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-          <text x="65" y="64" font-size="14" text-anchor="middle">🎯</text>
+          <text x="65" y="64" font-size="14" text-anchor="middle" class="anim-pulse">🎯</text>
           <text x="155" y="46" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">Keine Ausreden mehr!</text>
         </svg>`
       },
@@ -1458,9 +1487,9 @@
         example: 'Ein schwerer Bücherkarton ist allein viel zu schwer – du holst geschickt den Rollwagen des Hausmeisters oder zwei Freunde!',
         quizPrompt: 'Die 3. Klasse soll 30 schwere Blumentöpfe in den Schulgarten tragen. Statt einzeln zu schleppen, holt Noah einen Bollerwagen!',
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#f0f9ff; border-radius:12px;">
-          <text x="55" y="50" font-size="26" text-anchor="middle">🐜🐜</text>
+          <text x="55" y="50" font-size="26" text-anchor="middle" class="anim-slide">🐜🐜</text>
           <text x="105" y="47" font-size="14" font-weight="900" fill="#0284c7">+</text>
-          <text x="160" y="50" font-size="26" text-anchor="middle">🛒</text>
+          <text x="160" y="50" font-size="26" text-anchor="middle" class="anim-bob">🛒</text>
         </svg>`
       },
       {
@@ -1473,8 +1502,8 @@
         quizPrompt: 'Beim Schatzsuchen im Wald rennen alle Kinder wild durcheinander. Lea schaut in Ruhe auf den Kompass und findet die Schatzkiste sofort!',
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#ecfeff; border-radius:12px;">
           <path d="M 15 48 Q 50 35 85 48 Q 120 60 155 48 Q 185 38 205 48" stroke="#06b6d4" stroke-width="3" fill="none"/>
-          <text x="65" y="44" font-size="20" text-anchor="middle">🌀</text>
-          <text x="155" y="54" font-size="24" text-anchor="middle">🐠✨</text>
+          <text x="65" y="44" font-size="20" text-anchor="middle" class="anim-sun">🌀</text>
+          <text x="155" y="54" font-size="24" text-anchor="middle" class="anim-slide">🐠✨</text>
         </svg>`
       },
       {
@@ -1488,7 +1517,7 @@
         svg: `<svg width="100%" height="84" viewBox="0 0 220 84" style="background:#faf5ff; border-radius:12px;">
           <text x="50" y="50" font-size="24" text-anchor="middle">🐛</text>
           <text x="110" y="48" font-size="16" font-weight="900" fill="#9333ea">➔</text>
-          <text x="170" y="52" font-size="26" text-anchor="middle">🦋</text>
+          <text x="170" y="52" font-size="26" text-anchor="middle" class="anim-flutter">🦋</text>
         </svg>`
       },
       {
@@ -1503,7 +1532,7 @@
           <text x="48" y="48" font-size="22" text-anchor="middle">⛈️😠</text>
           <path d="M 80 44 L 138 44" stroke="#16a34a" stroke-width="3"/>
           <polygon points="145,44 135,38 135,50" fill="#16a34a"/>
-          <text x="176" y="48" font-size="22" text-anchor="middle">🌞🏃</text>
+          <text x="176" y="48" font-size="22" text-anchor="middle" class="anim-slide">🌞🏃</text>
         </svg>`
       }
     ];
